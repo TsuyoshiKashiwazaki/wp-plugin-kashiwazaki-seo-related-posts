@@ -26,11 +26,10 @@ class KashiwazakiSEORelatedPosts_Shortcode {
     public function render_shortcode($atts) {
 
         $atts = shortcode_atts(array(
-            'max_posts' => 5,
+            'max_posts' => '',
             'use_ai' => 'auto',
             'post_id' => null,
-            'post_types' => 'post',
-            'min_score' => 25,
+            'post_types' => '',
             'template' => 'list',
             'show_excerpt' => 'true',
             'show_thumbnail' => 'true',
@@ -41,106 +40,52 @@ class KashiwazakiSEORelatedPosts_Shortcode {
             'filter_categories' => ''
         ), $atts, 'kashiwazaki_related_posts');
 
-
-        $post_id = $atts['post_id'] ? intval($atts['post_id']) : get_the_ID();
-
-        if (!$post_id) {
+        $post_id = $atts['post_id'] ? absint($atts['post_id']) : get_the_ID();
+        if (!$post_id || !get_post($post_id)) {
             return '';
         }
 
-        $post_types = array_map('trim', explode(',', $atts['post_types']));
-        $exclude_ids = array();
-        if (!empty($atts['exclude'])) {
-            $exclude_ids = array_map('intval', explode(',', $atts['exclude']));
+        // 大文字・前後の空白があっても通し、知らない形は初めの値（リスト）にする
+        $atts['template'] = strtolower(trim($atts['template']));
+        if (!in_array($atts['template'], array('default', 'list', 'grid', 'slider', 'card', 'minimal'), true)) {
+            $atts['template'] = 'list';
         }
 
-        $use_ai = $this->parse_boolean_or_auto($atts['use_ai']);
+        // 省略した項目は、その記事に使う設定（記事ごと > 投稿タイプ別 > 共通）に合わせる
+        $settings = kashiwazaki_seo_related_posts_get_post_settings($post_id);
+        $max_posts = absint($atts['max_posts']);
 
-        // search_methodsパラメータの処理
-        $search_methods = array();
-        if (!empty($atts['search_methods'])) {
-            $search_methods = array_map('trim', explode(',', $atts['search_methods']));
+        $filter_categories = $this->parse_list($atts['filter_categories'], array());
+        if ($filter_categories) {
+            $filter_categories = $this->resolve_categories($filter_categories);
+            if (!$filter_categories) {
+                // 書かれたカテゴリが 1 つも無いときは、絞り込みを外さずに何も出さない
+                return '';
+            }
+        } else {
+            $filter_categories = $settings['filter_categories'];
         }
 
-        // filter_categoriesパラメータの処理
-        $filter_categories = array();
-        if (!empty($atts['filter_categories'])) {
-            $filter_categories = array_map('intval', explode(',', $atts['filter_categories']));
-        }
+        $search_methods = array_values(array_intersect(array('tags', 'categories', 'directory', 'title', 'excerpt'), array_map('strtolower', $this->parse_list($atts['search_methods'], array()))));
 
         $options = array(
-            'max_posts' => intval($atts['max_posts']),
-            'use_ai' => $use_ai,
+            'max_posts' => $max_posts ? min(20, $max_posts) : $settings['max_posts'],
+            'use_ai' => $this->parse_boolean_or_auto($atts['use_ai']),
             'method' => 'similarity',
             'exclude_current' => true,
-            'post_types' => $post_types,
-            'min_score' => intval($atts['min_score']),
-            'exclude_ids' => $exclude_ids,
-            'search_methods' => $search_methods,
+            'post_types' => array_map('strtolower', $this->parse_list($atts['post_types'], $settings['target_post_types'])),
+            'min_score' => 25,
+            'exclude_ids' => array_filter(array_map('absint', $this->parse_list($atts['exclude'], array()))),
+            'search_methods' => $search_methods ? $search_methods : $settings['search_methods'],
             'filter_categories' => $filter_categories
         );
 
-
-        // 検索方法の詳細分析
-        $plugin_options = get_option('kashiwazaki_seo_related_posts_options', array());
-        $search_methods_setting = isset($plugin_options['search_methods']) ? $plugin_options['search_methods'] : array('tags', 'categories');
-
-        $search_method_details = array();
-        if (in_array('tags', $search_methods_setting)) $search_method_details[] = 'タグ';
-        if (in_array('categories', $search_methods_setting)) $search_method_details[] = 'カテゴリ';
-        if (in_array('directory', $search_methods_setting)) $search_method_details[] = 'ディレクトリ構造';
-        if (in_array('title', $search_methods_setting)) $search_method_details[] = 'タイトル類似度';
-        if (in_array('excerpt', $search_methods_setting)) $search_method_details[] = '抜粋類似度';
-        if ($use_ai) $search_method_details[] = 'AI分析';
-
-
-        // まずキャッシュされた関連記事をチェック
-        $cached_results = get_post_meta($post_id, '_kashiwazaki_seo_related_posts_cached_results', true);
-        $cached_timestamp = get_post_meta($post_id, '_kashiwazaki_seo_related_posts_cached_timestamp', true);
-
-        // 設定からキャッシュ有効期限を取得
-        $cache_lifetime_hours = max(1, absint(kashiwazaki_seo_related_posts_get_type_setting($post_id, 'cache_lifetime', 24)));
-        $cache_lifetime = $cache_lifetime_hours * 60 * 60; // 時間を秒に変換
-        $use_cache = false;
-
-        if ($cached_results && $cached_timestamp && is_array($cached_results)) {
-            $cache_age = time() - $cached_timestamp;
-            if ($cache_age < $cache_lifetime) {
-                $use_cache = true;
-            } else {
-            }
-        } else {
-        }
-
-        if ($use_cache) {
-            // キャッシュされた結果を使用し、適切な形式に変換
-            // 管理画面で保存したキャッシュもショートコードで保存したキャッシュも両方対応
-            $related_posts = array();
-            foreach ($cached_results as $cached_item) {
-                $cached_post_id = isset($cached_item['post_id']) ? $cached_item['post_id'] : (isset($cached_item['id']) ? $cached_item['id'] : null);
-                if ($cached_post_id && get_post($cached_post_id)) {
-                    $related_posts[] = array(
-                        'post_id' => $cached_post_id,
-                        'score' => isset($cached_item['score']) ? $cached_item['score'] : 0,
-                        'post' => get_post($cached_post_id),
-                        'method' => isset($cached_item['method']) ? $cached_item['method'] : 'cached'
-                    );
-                }
-            }
-        } else {
-            // 新規取得してキャッシュに保存
-            $related_posts = $this->related_posts->get_related_posts($post_id, $options);
-
-            // 結果をキャッシュに保存（管理画面と同じ形式で保存）
-            // API の失敗・ベクトル未作成・GPT の選定待ちで暫定の結果になったときは保存しない（次の表示で作り直す）
-            if (!empty($related_posts) && !$this->related_posts->is_last_result_degraded()) {
-                $this->related_posts->store_cache($post_id, $related_posts);
-            }
-        }
+        $related_posts = $this->related_posts->get_related_posts_cached($post_id, $options);
 
         // デバッグモード対応
-        $debug_mode = get_option('kashiwazaki_seo_related_posts_debug_mode', false);
+        $debug_mode = get_option('kashiwazaki_seo_related_posts_debug_mode', false) && current_user_can('manage_options');
         $debug_output = '';
+        $debug_info = '';
 
         if ($debug_mode) {
             $debug_info = get_post_meta($post_id, '_kashiwazaki_debug_info', true);
@@ -162,102 +107,43 @@ class KashiwazakiSEORelatedPosts_Shortcode {
     }
 
     public function auto_insert_related_posts($content) {
-        if (!is_singular()) {
+        // 表示中のページの本文だけに入れる。
+        // 抜粋の自動作成（検索結果用の説明文など）や、ページの中で呼ばれるほかの記事の本文には入れない
+        if (!is_singular() || !is_main_query() || doing_filter('get_the_excerpt') || doing_action('wp_head')) {
             return $content;
         }
 
-                $current_post_id = get_the_ID();
-
-        // カスタムフィールドをチェック
-        $custom_field_enabled = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_enabled', true);
-
-        if ($custom_field_enabled !== '1') {
+        $current_post_id = get_the_ID();
+        if (!$current_post_id || $current_post_id !== get_queried_object_id()) {
             return $content;
         }
 
-
-        // デフォルト値を取得
-        $options = get_option('kashiwazaki_seo_related_posts_options', array());
-
-        // 投稿タイプ別設定を取得
-        $post_type = get_post_type($current_post_id);
-        $pt_settings_key = 'post_type_settings_' . $post_type;
-        $pt_settings = isset($options[$pt_settings_key]) ? $options[$pt_settings_key] : array();
-
-        // デフォルト値（投稿タイプ別設定があればそれを優先、なければグローバル設定）
-        $use_custom_settings = isset($pt_settings['use_custom_settings']) && $pt_settings['use_custom_settings'];
-        $default_search_methods = isset($options['search_methods']) ? $options['search_methods'] : array('tags', 'categories');
-        $default_max_posts = ($use_custom_settings && isset($pt_settings['max_posts'])) ? $pt_settings['max_posts'] : (isset($options['max_posts']) ? $options['max_posts'] : 5);
-        $default_display_method = ($use_custom_settings && isset($pt_settings['display_method'])) ? $pt_settings['display_method'] : (isset($options['display_method']) ? $options['display_method'] : 'list');
-        $default_insert_position = ($use_custom_settings && isset($pt_settings['insert_position'])) ? $pt_settings['insert_position'] : (isset($options['insert_position']) ? $options['insert_position'] : 'after_content');
-        $default_target_post_types = ($use_custom_settings && isset($pt_settings['target_post_types'])) ? $pt_settings['target_post_types'] : (isset($options['target_post_types']) ? $options['target_post_types'] : array('post'));
-        $default_filter_categories = ($use_custom_settings && isset($pt_settings['filter_categories'])) ? $pt_settings['filter_categories'] : (isset($options['filter_categories']) ? $options['filter_categories'] : array());
-        $default_color_theme = ($use_custom_settings && isset($pt_settings['color_theme'])) ? $pt_settings['color_theme'] : (isset($options['color_theme']) ? $options['color_theme'] : 'blue');
-        $default_heading_text = ($use_custom_settings && isset($pt_settings['heading_text'])) ? $pt_settings['heading_text'] : (isset($options['heading_text']) ? $options['heading_text'] : '関連記事');
-        $default_heading_tag = ($use_custom_settings && isset($pt_settings['heading_tag'])) ? $pt_settings['heading_tag'] : (isset($options['heading_tag']) ? $options['heading_tag'] : 'h2');
-
-        // 記事のカスタムフィールドから設定を取得（空の場合はデフォルト値を使用）
-        $search_methods = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_search_methods', true);
-        $search_methods = $search_methods ? $search_methods : $default_search_methods;
-        $max_posts = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_max_posts', true);
-        $max_posts = $max_posts ? intval($max_posts) : $default_max_posts;
-        $display_method = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_display_method', true);
-        $display_method = $display_method ? $display_method : $default_display_method;
-        $position = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_insert_position', true);
-        $position = $position ? $position : $default_insert_position;
-        $target_post_types = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_target_post_types', true);
-        $target_post_types = $target_post_types ? $target_post_types : $default_target_post_types;
-        $filter_categories = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_filter_categories', true);
-        $filter_categories = $filter_categories ? $filter_categories : $default_filter_categories;
-        $color_theme = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_color_theme', true);
-        $color_theme = $color_theme ? $color_theme : $default_color_theme;
-        $heading_text = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_heading_text', true);
-        $heading_text = $heading_text ? $heading_text : $default_heading_text;
-        $heading_tag = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_heading_tag', true);
-        $heading_tag = $heading_tag ? $heading_tag : $default_heading_tag;
-
-        // API分析は常時実行（APIキーが設定されている場合）
-        $use_ai = kashiwazaki_seo_related_posts_get_api_key() !== '';
-
-        $template_map = array(
-            'list' => 'list',
-            'grid' => 'grid',
-            'slider' => 'slider'
-        );
-        $template = isset($template_map[$display_method]) ? $template_map[$display_method] : 'list';
-        $target_post_types_string = implode(',', $target_post_types);
-        $search_methods_string = implode(',', $search_methods);
-        $filter_categories_string = !empty($filter_categories) ? implode(',', $filter_categories) : '';
-
-        $shortcode_attrs = array(
-            'max_posts="' . $max_posts . '"',
-            'use_ai="' . ($use_ai ? 'true' : 'false') . '"',
-            'template="' . $template . '"',
-            'post_types="' . $target_post_types_string . '"',
-            'search_methods="' . $search_methods_string . '"',
-            'title="' . esc_attr($heading_text) . '"'
-        );
-
-        if (!empty($filter_categories_string)) {
-            $shortcode_attrs[] = 'filter_categories="' . $filter_categories_string . '"';
+        if (get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_enabled', true) !== '1') {
+            return $content;
         }
 
-        $shortcode = '[kashiwazaki_related_posts ' . implode(' ', $shortcode_attrs) . ']';
-
+        $settings = kashiwazaki_seo_related_posts_get_post_settings($current_post_id);
+        $position = $settings['insert_position'];
+        $related_html = $this->render_shortcode(array(
+            'template' => in_array($settings['display_method'], array('list', 'grid', 'slider'), true) ? $settings['display_method'] : 'list',
+            'title' => $settings['heading_text']
+        ));
+        // このあと本文のショートコードが処理されるため、記事名などの [ ] がショートコードとして動かないようにする
+        $related_html = str_replace(array('[', ']'), array('&#91;', '&#93;'), $related_html);
 
         switch ($position) {
             case 'before_content':
-                return do_shortcode($shortcode) . $content;
+                return $related_html . $content;
             case 'after_first_paragraph':
                 $paragraphs = explode('</p>', $content);
                 if (count($paragraphs) > 1) {
-                    $paragraphs[0] .= '</p>' . do_shortcode($shortcode);
+                    $paragraphs[0] .= '</p>' . $related_html;
                     return implode('</p>', $paragraphs);
                 }
-                return $content . do_shortcode($shortcode);
+                return $content . $related_html;
             case 'after_content':
             default:
-                return $content . do_shortcode($shortcode);
+                return $content . $related_html;
         }
     }
 
@@ -266,47 +152,20 @@ class KashiwazakiSEORelatedPosts_Shortcode {
         $show_excerpt = $this->parse_boolean($atts['show_excerpt']);
         $show_thumbnail = $this->parse_boolean($atts['show_thumbnail']);
         $show_date = $this->parse_boolean($atts['show_date']);
-        $options = get_option('kashiwazaki_seo_related_posts_options', array());
 
-        // 現在の投稿タイプを取得（ショートコードで post_id 指定時はその投稿を対象にする）
-        $current_post_id = !empty($atts['post_id']) ? intval($atts['post_id']) : get_the_ID();
-        $post_type = get_post_type($current_post_id);
-        $pt_settings_key = 'post_type_settings_' . $post_type;
-        $pt_settings = isset($options[$pt_settings_key]) ? $options[$pt_settings_key] : array();
-
-        // 個別投稿のカスタムフィールドを確認（最優先）
-        $custom_heading_text = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_heading_text', true);
-        $custom_color_theme = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_color_theme', true);
-        $custom_heading_tag = get_post_meta($current_post_id, '_kashiwazaki_seo_related_posts_heading_tag', true);
-
-        // 優先順位: 個別投稿 > 投稿タイプ別設定 > 共通設定
-        $default_title = $custom_heading_text ? $custom_heading_text : (isset($pt_settings['heading_text']) ? $pt_settings['heading_text'] : (isset($options['heading_text']) ? $options['heading_text'] : '関連記事'));
-        $title = !empty($atts['title']) ? $atts['title'] : $default_title;
-
-        $color_theme = $custom_color_theme ? $custom_color_theme : (isset($pt_settings['color_theme']) ? $pt_settings['color_theme'] : (isset($options['color_theme']) ? $options['color_theme'] : 'blue'));
+        // 色・見出しタグは、記事ごと > 投稿タイプ別 > 共通の順に決める（ショートコードで post_id 指定時はその投稿を対象にする）
+        $settings = kashiwazaki_seo_related_posts_get_post_settings(!empty($atts['post_id']) ? absint($atts['post_id']) : get_the_ID());
 
         $classes = array('kashiwazaki-related-posts');
         if ($template !== 'default') {
             $classes[] = 'template-' . $template;
         }
-        $classes[] = 'theme-' . $color_theme;
+        $classes[] = 'theme-' . $settings['color_theme'];
 
-        // テーマカラーのインラインスタイルを生成
-        $theme_colors = array(
-            'blue' => '#007cba',
-            'orange' => '#ff7f50',
-            'green' => '#27ae60',
-            'purple' => '#8e44ad',
-            'red' => '#e74c3c'
-        );
-        $theme_color = isset($theme_colors[$color_theme]) ? $theme_colors[$color_theme] : $theme_colors['blue'];
+        $output = '<div class="' . esc_attr(implode(' ', $classes)) . '">';
 
-           $output = '<div class="' . esc_attr(implode(' ', $classes)) . '">';
-
-        // 見出しを表示（自動挿入時）
-        if (!empty($atts['title'])) {
-            $heading_tag = $custom_heading_tag ? $custom_heading_tag : (isset($pt_settings['heading_tag']) ? $pt_settings['heading_tag'] : (isset($options['heading_tag']) ? $options['heading_tag'] : 'h2'));
-            $heading_tag = kashiwazaki_seo_related_posts_sanitize_heading_tag($heading_tag);
+        if ($atts['title'] !== '') {
+            $heading_tag = kashiwazaki_seo_related_posts_sanitize_heading_tag($settings['heading_tag']);
             $output .= '<' . $heading_tag . ' class="kashiwazaki-related-posts-title">' . esc_html($atts['title']) . '</' . $heading_tag . '>';
         }
 
@@ -368,7 +227,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
             }
 
             if ($show_excerpt) {
-                $excerpt = !empty($post->post_excerpt) ? wp_trim_words($post->post_excerpt, 30) : wp_trim_words(strip_tags($post->post_content), 30);
+                $excerpt = kashiwazaki_seo_related_posts_excerpt($post);
                 $output .= '<div class="kashiwazaki-related-post-excerpt">';
                 $output .= esc_html($excerpt);
                 $output .= '</div>';
@@ -393,7 +252,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
             if ($show_thumbnail && has_post_thumbnail($post->ID)) {
                 $output .= '<div class="kashiwazaki-related-post-thumbnail">';
                 $output .= '<a href="' . esc_url(get_permalink($post->ID)) . '">';
-                $output .= get_the_post_thumbnail($post->ID, 'medium');
+                $output .= get_the_post_thumbnail($post->ID, 'medium', array('sizes' => '(max-width: 767px) 100vw, 480px'));
                 $output .= '</a>';
                 $output .= '</div>';
             }
@@ -411,7 +270,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
             }
 
             if ($show_excerpt) {
-                $excerpt = !empty($post->post_excerpt) ? wp_trim_words($post->post_excerpt, 30) : wp_trim_words(strip_tags($post->post_content), 30);
+                $excerpt = kashiwazaki_seo_related_posts_excerpt($post);
                 $output .= '<div class="kashiwazaki-related-post-excerpt">';
                 $output .= esc_html($excerpt);
                 $output .= '</div>';
@@ -471,7 +330,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
 
             if ($show_thumbnail && has_post_thumbnail($post->ID)) {
                 $output .= '<div class="kashiwazaki-related-post-card-image">';
-                $output .= get_the_post_thumbnail($post->ID, 'medium');
+                $output .= get_the_post_thumbnail($post->ID, 'medium', array('sizes' => '(max-width: 767px) 100vw, 480px'));
                 $output .= '</div>';
             }
 
@@ -486,7 +345,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
             }
 
             if ($show_excerpt) {
-                $excerpt = !empty($post->post_excerpt) ? wp_trim_words($post->post_excerpt, 30) : wp_trim_words(strip_tags($post->post_content), 30);
+                $excerpt = kashiwazaki_seo_related_posts_excerpt($post);
                 $output .= '<div class="kashiwazaki-related-post-card-excerpt">';
                 $output .= esc_html($excerpt);
                 $output .= '</div>';
@@ -505,7 +364,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
         static $slider_id = 0;
         $slider_id++;
 
-        $output = '<div class="kashiwazaki-related-posts-slider" id="slider-' . $slider_id . '">';
+        $output = '<div class="kashiwazaki-related-posts-slider" id="kashiwazaki-slider-' . $slider_id . '">';
         $output .= '<div class="kashiwazaki-slider-container">';
         $output .= '<div class="kashiwazaki-slider-track">';
 
@@ -517,7 +376,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
             if ($show_thumbnail && has_post_thumbnail($post->ID)) {
                 $output .= '<div class="kashiwazaki-slider-image">';
                 $output .= '<a href="' . esc_url(get_permalink($post->ID)) . '">';
-                $output .= get_the_post_thumbnail($post->ID, 'medium');
+                $output .= get_the_post_thumbnail($post->ID, 'medium', array('sizes' => '(max-width: 767px) 100vw, 480px'));
                 $output .= '</a>';
                 $output .= '</div>';
             }
@@ -535,7 +394,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
             }
 
             if ($show_excerpt) {
-                $excerpt = !empty($post->post_excerpt) ? wp_trim_words($post->post_excerpt, 30) : wp_trim_words(strip_tags($post->post_content), 30);
+                $excerpt = kashiwazaki_seo_related_posts_excerpt($post);
                 $output .= '<div class="kashiwazaki-slider-excerpt">';
                 $output .= esc_html($excerpt);
                 $output .= '</div>';
@@ -546,12 +405,40 @@ class KashiwazakiSEORelatedPosts_Shortcode {
         }
 
         $output .= '</div>';
-        $output .= '<button class="kashiwazaki-slider-prev" data-slider="slider-' . $slider_id . '">‹</button>';
-        $output .= '<button class="kashiwazaki-slider-next" data-slider="slider-' . $slider_id . '">›</button>';
+        $output .= '<button type="button" class="kashiwazaki-slider-prev" aria-label="前の記事を見る">‹</button>';
+        $output .= '<button type="button" class="kashiwazaki-slider-next" aria-label="次の記事を見る">›</button>';
         $output .= '</div>';
         $output .= '</div>';
 
         return $output;
+    }
+
+    /**
+     * カンマ区切りの値を配列にする。空なら $default
+     */
+    private function parse_list($value, $default) {
+        $items = array_values(array_filter(array_map('trim', preg_split('/[,，、]/u', (string) $value)), 'strlen'));
+        return $items ? $items : $default;
+    }
+
+    /**
+     * カテゴリの ID・スラッグ・名前を、ID にそろえる。見つからないものは除く
+     */
+    private function resolve_categories($values) {
+        $ids = array();
+        foreach ($values as $value) {
+            $term = ctype_digit($value) ? get_term((int) $value, 'category') : false;
+            if (!$term || is_wp_error($term)) {
+                $term = get_term_by('slug', $value, 'category');
+            }
+            if (!$term) {
+                $term = get_term_by('name', $value, 'category');
+            }
+            if ($term) {
+                $ids[] = (int) $term->term_id;
+            }
+        }
+        return array_values(array_unique($ids));
     }
 
     private function parse_boolean($value) {
@@ -559,7 +446,7 @@ class KashiwazakiSEORelatedPosts_Shortcode {
     }
 
     private function parse_boolean_or_auto($value) {
-        if ($value === 'auto') {
+        if (strtolower(trim((string) $value)) === 'auto') {
             // 自動挿入と同じく、APIキーがあれば AI（関連記事の選び方の設定）を使う
             return kashiwazaki_seo_related_posts_get_api_key() !== '';
         }
@@ -622,9 +509,6 @@ class KashiwazakiSEORelatedPosts_Shortcode {
             $output .= '</div>';
         }
 
-        $output .= '<div style="margin-top: 15px; padding: 10px; background: #fff3cd; border-radius: 5px; font-size: 12px;">';
-        $output .= '<strong>💡 ヒント:</strong> デバッグモードを無効にするには、プラグイン設定で「デバッグモード」をオフにしてください。';
-        $output .= '</div>';
 
         $output .= '</div>';
 

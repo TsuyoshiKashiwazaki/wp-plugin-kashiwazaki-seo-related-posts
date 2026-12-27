@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>目的別の設定例 - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="サイトの種類や目的に合わせた設定の例です。">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Related Posts</h2>
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li class="section-label">はじめに</li>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
+        <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
+        <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
+        <li class="section-label">使いこなす</li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li class="active"><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="cache-cost.html">キャッシュと費用</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
+        <li><a href="changelog.html">変更履歴</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>目的別の設定例</h1>
+    <p class="lead">サイトの種類や目的に合わせた設定の例です。近いものを選んで、そのまま入れてみてください。</p>
+    <div class="page-toc">
+        <div class="page-toc-title">このページの内容</div>
+        <ol>
+            <li><a href="#s1">ブログ・読み物</a></li>
+            <li><a href="#s2">お知らせ・ニュース</a></li>
+            <li><a href="#s3">レシピ・商品・事例</a></li>
+            <li><a href="#s4">記事が多いサイト</a></li>
+            <li><a href="#s5">画像の少ないサイト・文字中心のサイト</a></li>
+            <li><a href="#s6">本文の途中でも案内したい</a></li>
+            <li><a href="#s7">APIキーを使わずに始めたい</a></li>
+        </ol>
+    </div>
+
+<figure class="infographic">
+    <img src="images/infographics/ig-15-purposes.png" alt="目的から選ぶ 4 つの例" class="lightbox-trigger">
+    <figcaption>目的から選ぶ 4 つの例</figcaption>
+</figure>
+
+<h2 id="s1">ブログ・読み物</h2>
+
+<p>画像つきで、次に読む記事を案内します。</p>
+
+<table class="widefat">
+    <thead><tr><th>項目</th><th>値</th></tr></thead>
+    <tbody>
+        <tr><td>関連記事に選ぶ範囲</td><td>投稿だけ</td></tr>
+        <tr><td>表示する数</td><td>6 件</td></tr>
+        <tr><td>表示形式</td><td>グリッド</td></tr>
+        <tr><td>出す場所</td><td>記事の後</td></tr>
+        <tr><td>見出し</td><td>あわせて読みたい記事</td></tr>
+        <tr><td>キャッシュ有効期限</td><td>24〜168 時間</td></tr>
+    </tbody>
+</table>
+
+<figure class="screenshot">
+    <img src="images/screenshots/40-blog.png" alt="ブログの例" class="lightbox-trigger" loading="lazy">
+    <figcaption>ブログの例</figcaption>
+</figure>
+
+<h2 id="s2">お知らせ・ニュース</h2>
+
+<p>画像が無くても見やすい形で、新しい記事が早く入れ替わるようにします。</p>
+
+<table class="widefat">
+    <thead><tr><th>項目</th><th>値</th></tr></thead>
+    <tbody>
+        <tr><td>決める場所</td><td>お知らせのカスタム設定</td></tr>
+        <tr><td>関連記事に選ぶ範囲</td><td>お知らせだけ</td></tr>
+        <tr><td>表示する数</td><td>5 件</td></tr>
+        <tr><td>表示形式</td><td>リスト</td></tr>
+        <tr><td>見出し</td><td>ほかのお知らせ</td></tr>
+        <tr><td>キャッシュ有効期限</td><td>24 時間</td></tr>
+    </tbody>
+</table>
+
+<figure class="screenshot">
+    <img src="images/screenshots/40-news.png" alt="お知らせの例" class="lightbox-trigger" loading="lazy">
+    <figcaption>お知らせの例</figcaption>
+</figure>
+
+<h2 id="s3">レシピ・商品・事例</h2>
+
+<p>同じ種類の記事だけを並べます。</p>
+
+<table class="widefat">
+    <thead><tr><th>項目</th><th>値</th></tr></thead>
+    <tbody>
+        <tr><td>決める場所</td><td>その投稿タイプのカスタム設定</td></tr>
+        <tr><td>関連記事に選ぶ範囲</td><td>その投稿タイプだけ</td></tr>
+        <tr><td>表示する数</td><td>6 件</td></tr>
+        <tr><td>表示形式</td><td>スライダー</td></tr>
+        <tr><td>見出し</td><td>ほかのレシピ</td></tr>
+    </tbody>
+</table>
+
+<figure class="screenshot">
+    <img src="images/screenshots/26-custom-recipe.png" alt="レシピの例" class="lightbox-trigger" loading="lazy">
+    <figcaption>レシピの例</figcaption>
+</figure>
+
+<h2 id="s4">記事が多いサイト</h2>
+
+<p>場所を取らずに多くの記事を見せ、選び直しの回数を減らします。</p>
+
+<table class="widefat">
+    <thead><tr><th>項目</th><th>値</th></tr></thead>
+    <tbody>
+        <tr><td>表示する数</td><td>9 件</td></tr>
+        <tr><td>表示形式</td><td>スライダー</td></tr>
+        <tr><td>キャッシュ有効期限</td><td>720 時間（30 日）</td></tr>
+        <tr><td>選び方</td><td>意味の近さで選ぶ</td></tr>
+    </tbody>
+</table>
+
+<figure class="screenshot">
+    <img src="images/screenshots/40-large.png" alt="件数を 9 件にしたスライダーの例" class="lightbox-trigger" loading="lazy">
+    <figcaption>件数を 9 件にしたスライダーの例</figcaption>
+</figure>
+
+<h2 id="s5">画像の少ないサイト・文字中心のサイト</h2>
+
+<table class="widefat">
+    <thead><tr><th>項目</th><th>値</th></tr></thead>
+    <tbody>
+        <tr><td>表示する数</td><td>5 件</td></tr>
+        <tr><td>表示形式</td><td>リスト</td></tr>
+        <tr><td>色</td><td>ホワイト</td></tr>
+    </tbody>
+</table>
+
+<figure class="screenshot">
+    <img src="images/screenshots/40-text.png" alt="文字だけの例" class="lightbox-trigger" loading="lazy">
+    <figcaption>文字だけの例</figcaption>
+</figure>
+
+<h2 id="s6">本文の途中でも案内したい</h2>
+
+<p>本文の下に自動で出したまま、途中には小さなリンクを置きます。</p>
+
+<pre><code>[kashiwazaki_related_posts max_posts=&quot;2&quot; template=&quot;minimal&quot;]</code></pre>
+
+<figure class="screenshot">
+    <img src="images/screenshots/40-inline.png" alt="本文の途中に置いた例" class="lightbox-trigger" loading="lazy">
+    <figcaption>本文の途中に置いた例</figcaption>
+</figure>
+
+<p>同じ記事が下にも出るので、途中は 2 件ほどに抑えるのがおすすめです。</p>
+
+<h2 id="s7">APIキーを使わずに始めたい</h2>
+
+<p>APIキーを入れずに、<a href="quickstart.html">はじめての設定</a>の手順 3 から進めます。タグとカテゴリを付けておくと、近い記事が選ばれやすくなります。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/25-nokey.png" alt="APIキーを使わない例" class="lightbox-trigger" loading="lazy">
+    <figcaption>APIキーを使わない例</figcaption>
+</figure>
+
+    <nav class="page-nav">
+        <a href="widget.html" class="prev">ウィジェット</a>
+        <a href="cache-cost.html" class="next">キャッシュと費用</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

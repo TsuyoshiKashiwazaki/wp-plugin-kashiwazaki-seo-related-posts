@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画面に出るメッセージ一覧 - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="画面に出る文と、その意味・することをまとめます。">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Related Posts</h2>
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li class="section-label">はじめに</li>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
+        <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
+        <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
+        <li class="section-label">使いこなす</li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="cache-cost.html">キャッシュと費用</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li class="active"><a href="messages.html">画面に出るメッセージ一覧</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
+        <li><a href="changelog.html">変更履歴</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>画面に出るメッセージ一覧</h1>
+    <p class="lead">画面に出る文と、その意味・することをまとめます。ブラウザの検索（Ctrl+F）で、出た文を探してください。</p>
+    <div class="page-toc">
+        <div class="page-toc-title">このページの内容</div>
+        <ol>
+            <li><a href="#s1">画面の上に出る案内</a></li>
+            <li><a href="#s2">AIのAPI設定</a></li>
+            <li><a href="#s3">ベクトルの作成</a></li>
+            <li><a href="#s4">「接続を確認」と OpenAI のエラー</a></li>
+            <li><a href="#s5">共通設定・投稿タイプ別設定</a></li>
+            <li><a href="#s6">記事の編集画面</a></li>
+        </ol>
+    </div>
+
+<h2 id="s1">画面の上に出る案内</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/02-notice-both.png" alt="設定がまだのときに出る 2 つの案内" class="lightbox-trigger" loading="lazy">
+    <figcaption>設定がまだのときに出る 2 つの案内</figcaption>
+</figure>
+
+<table class="widefat">
+    <thead><tr><th>メッセージ</th><th>意味と、すること</th></tr></thead>
+    <tbody>
+        <tr><td>APIキーが設定されていません。</td><td>AI を使わない選び方で動いています。<a href="api-key.html">APIキー</a>を入れると消えます</td></tr>
+        <tr><td>関連記事を表示する記事が、まだ 1 件もありません。</td><td>「<a href="bulk-actions.html">すべて有効化</a>」か、記事ごとの設定で ON にします</td></tr>
+    </tbody>
+</table>
+
+<h2 id="s2">AIのAPI設定</h2>
+
+<table class="widefat">
+    <thead><tr><th>メッセージ</th><th>意味と、すること</th></tr></thead>
+    <tbody>
+        <tr><td>API設定を保存しました。</td><td>保存できました</td></tr>
+        <tr><td>保存済みの OpenAI APIキーを削除しました。</td><td>キーを消しました。AI を使わない選び方になります</td></tr>
+        <tr><td>APIキーは wp-config.php の定数で設定されているため、この画面からは削除できません。</td><td>設定ファイルに書いたキーは、そのファイルで消します</td></tr>
+        <tr><td>このサーバーでは APIキーを暗号化できないため保存しません</td><td>サーバーに暗号化の機能がありません。サーバー会社に、PHP の sodium が使えるか聞いてください</td></tr>
+        <tr><td>GPT モデル「〇〇」は OpenAI の一覧にないため保存しませんでした。</td><td>別のモデルを選びます</td></tr>
+        <tr><td>GPT モデル「〇〇」は関連記事の選定に使えなかったため保存しませんでした</td><td>そのモデルは、この用途に使えません。別のモデルを選びます</td></tr>
+        <tr><td>GPT モデルを変えるには OpenAI APIキーが必要です</td><td>先に APIキーを保存します</td></tr>
+        <tr><td>embedding 〇 件・GPT 〇 件を取得しました</td><td>モデルの一覧を新しくできました</td></tr>
+        <tr><td>取得できませんでした</td><td>続けて出る理由を見ます。多くは、キーか通信の問題です</td></tr>
+    </tbody>
+</table>
+
+<h2 id="s3">ベクトルの作成</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/07-vec-running.png" alt="作っている途中の表示" class="lightbox-trigger" loading="lazy">
+    <figcaption>作っている途中の表示</figcaption>
+</figure>
+
+<table class="widefat">
+    <thead><tr><th>メッセージ</th><th>意味と、すること</th></tr></thead>
+    <tbody>
+        <tr><td>作成中...</td><td>進んでいます。画面を開いたまま待ちます</td></tr>
+        <tr><td>完了しました</td><td>作り終わりました</td></tr>
+        <tr><td>残り 〇 件は、本文が空か、OpenAI が受け付けなかった記事です。</td><td>その記事は、文字の一致で関連記事を選びます。そのままで問題ありません</td></tr>
+        <tr><td>止まりました</td><td>続けて出る理由を見ます。残高や上限のことが多いです。直したら、もう一度押すと続きから作ります</td></tr>
+    </tbody>
+</table>
+
+<h2 id="s4">「接続を確認」と OpenAI のエラー</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/08-test-ng.png" alt="OpenAI のエラーが出たところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>OpenAI のエラーが出たところ</figcaption>
+</figure>
+
+<table class="widefat">
+    <thead><tr><th>メッセージ</th><th>意味と、すること</th></tr></thead>
+    <tbody>
+        <tr><td>APIキーは有効です</td><td>使えるキーです</td></tr>
+        <tr><td>APIキーが入力されていません。</td><td>キーを入れてください</td></tr>
+        <tr><td>OpenAI API エラー（HTTP 401）</td><td>キーが違うか、消されています</td></tr>
+        <tr><td>OpenAI API エラー（HTTP 429）</td><td>残高が無いか、使用の上限に届いています</td></tr>
+        <tr><td>OpenAI API エラー（HTTP 500 番台）</td><td>OpenAI 側の一時的な問題です。時間をおいて試します</td></tr>
+        <tr><td>OpenAI に接続できませんでした</td><td>サーバーから外へ通信できていません。続くときはサーバー会社に聞きます</td></tr>
+    </tbody>
+</table>
+
+<h2 id="s5">共通設定・投稿タイプ別設定</h2>
+
+<table class="widefat">
+    <thead><tr><th>メッセージ</th><th>意味と、すること</th></tr></thead>
+    <tbody>
+        <tr><td>共通設定を保存しました。</td><td>保存できました</td></tr>
+        <tr><td>共通設定を初期値に戻しました。</td><td>このタブの値だけが初めの値に戻りました</td></tr>
+        <tr><td>「関連記事に選ぶ範囲」の投稿タイプが 1 つも選ばれていなかったため、「投稿」にチェックを入れて保存しました。</td><td>投稿以外にしたいときは、選び直して保存します</td></tr>
+        <tr><td>すべての関連記事キャッシュを消しました</td><td>次に記事が開かれたときに選び直します</td></tr>
+        <tr><td>投稿タイプ別設定を保存しました。</td><td>表のチェックを保存できました</td></tr>
+        <tr><td>表のチェックを変えたままです。先に「表の設定を保存」を押してください。</td><td>保存してから、もう一度ボタンを押します</td></tr>
+        <tr><td>〇 件の記事を、関連記事を表示する（ON）にしました。</td><td>まとめて ON にできました</td></tr>
+        <tr><td>〇 件の記事を、関連記事を表示しない（OFF）にしました。</td><td>まとめて OFF にできました</td></tr>
+        <tr><td>〇 件の記事で記事ごとの設定を消し、現在の設定値に合わせました。</td><td>記事ごとの設定をそろえました</td></tr>
+        <tr><td>この投稿タイプのカスタム設定を保存しました。</td><td>専用の設定を保存できました</td></tr>
+        <tr><td>この投稿タイプのカスタム設定を消しました。共通設定を使います。</td><td>共通設定に戻りました</td></tr>
+        <tr><td>すべての設定を初期値に戻しました。</td><td>入れた直後の状態です。APIキーも入れ直します</td></tr>
+    </tbody>
+</table>
+
+<h2 id="s6">記事の編集画面</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/17-fetched.png" alt="「関連記事を取得」を押した後の表示" class="lightbox-trigger" loading="lazy">
+    <figcaption>「関連記事を取得」を押した後の表示</figcaption>
+</figure>
+
+<table class="widefat">
+    <thead><tr><th>メッセージ</th><th>意味と、すること</th></tr></thead>
+    <tbody>
+        <tr><td>取得しました</td><td>選んだ記事が下に並びます</td></tr>
+        <tr><td>保存前の設定で選んだ結果です。記事を保存すると確定します</td><td>気に入ったら、記事を保存します</td></tr>
+        <tr><td>記事のベクトルか GPT の選定がまだ終わっていないため、文字の一致などで選んでいます。</td><td>少し待って、もう一度押します</td></tr>
+        <tr><td>キャッシュを消しました。</td><td>次に記事が開かれたときに選び直します</td></tr>
+        <tr><td>画面を開いてから時間がたっています。ページを再読み込みしてください</td><td>書いた内容を保存してから、再読み込みします</td></tr>
+        <tr><td>この記事を編集する権限がありません</td><td>編集できる人か管理者に頼みます</td></tr>
+        <tr><td>この操作は管理者だけができます</td><td>管理者に頼みます</td></tr>
+    </tbody>
+</table>
+
+    <nav class="page-nav">
+        <a href="troubleshooting.html" class="prev">困ったとき</a>
+        <a href="faq.html" class="next">よくある質問</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

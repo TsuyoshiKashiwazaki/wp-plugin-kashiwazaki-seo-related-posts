@@ -1,212 +1,659 @@
-.kashiwazaki-related-posts-admin {
-    max-width: 1200px;
+/* 設定画面 */
+.ksrp-wrap {
+    max-width: 1160px;
 }
 
-.kashiwazaki-related-posts-admin .form-table th {
-    width: 200px;
-    vertical-align: top;
-    padding-top: 15px;
-}
-
-.kashiwazaki-related-posts-admin .form-table td {
-    padding-bottom: 20px;
-}
-
-.weight-display {
-    display: inline-block;
-    margin-left: 10px;
-    font-weight: bold;
-    color: #007cba;
-    min-width: 40px;
-}
-
-.weight-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    margin-top: 10px;
-}
-
-.weight-item {
-    padding: 10px;
-    background: #f9f9f9;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-}
-
-.weight-item label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-    color: #333;
-}
-
-.weight-item input[type="range"] {
-    width: 100%;
-    margin: 5px 0;
-}
-
-.settings-section {
-    background: white;
-    border: 1px solid #ccd0d4;
-    border-radius: 4px;
-    margin: 20px 0;
-}
-
-.settings-section h2 {
-    margin: 0;
-    padding: 15px 20px;
-    background: #f1f1f1;
-    border-bottom: 1px solid #ccd0d4;
-    border-radius: 4px 4px 0 0;
-}
-
-.settings-section .form-table {
-    margin: 0;
-}
-
-.settings-section .form-table tr:last-child th,
-.settings-section .form-table tr:last-child td {
-    border-bottom: none;
-}
-
-.plugin-overview {
-    background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
-    border: 2px solid #4caf50;
-    border-radius: 8px;
-    padding: 20px;
-    margin: 20px 0;
-}
-
-.plugin-overview h3 {
-    color: #2e7d32;
-    margin: 0 0 15px 0;
-}
-
-.overview-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.overview-section h4 {
-    color: #1976d2;
-    margin: 0 0 8px 0;
-}
-
-.overview-section ul {
-    margin: 0;
-    padding-left: 20px;
+.ksrp-lead {
+    margin: 18px 0;
     font-size: 14px;
+}
+
+.ksrp-card {
+    box-sizing: border-box;
+    margin: 0 0 20px;
+    border: 1px solid #c3c4c7;
+    background: #fff;
+}
+
+.ksrp-card-head,
+.ksrp-card > summary {
+    padding: 14px 24px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.ksrp-card-head h2 {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.ksrp-card-head p {
+    margin: 2px 0 0;
+    color: #50575e;
+}
+
+.ksrp-card .form-table {
+    margin: 0;
+}
+
+.ksrp-card .form-table tr + tr {
+    border-top: 1px solid #f0f0f1;
+}
+
+.ksrp-card .form-table tr[hidden] {
+    display: none;
+}
+
+.ksrp-card .form-table th {
+    width: 190px;
+    padding: 18px 12px 18px 24px;
+    font-weight: 600;
+    line-height: 30px;
+}
+
+.ksrp-card .form-table td {
+    padding: 18px 24px 18px 12px;
+    line-height: 30px;
+}
+
+.ksrp-card .form-table td p {
+    margin: 6px 0 0;
     line-height: 1.6;
 }
 
-.shortcode-example {
-    background: #fff3e0;
-    border: 1px solid #ff9800;
-    padding: 12px;
-    margin-top: 15px;
-    border-radius: 4px;
+.ksrp-card input[type="text"],
+.ksrp-card input[type="password"],
+.ksrp-card input[type="number"],
+.ksrp-card select {
+    border-radius: 0;
 }
 
-.shortcode-example code {
-    background: #333;
-    color: #fff;
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-family: monospace;
+.ksrp-card input[type="number"] {
+    width: 76px;
 }
 
-.model-status-excluded {
-    background: #ffebee;
-    border: 1px solid #f44336;
-    border-radius: 5px;
-    padding: 15px;
-    margin-top: 30px;
+.ksrp-card-foot {
+    margin: 0;
+    padding: 14px 24px;
+    border-top: 1px solid #f0f0f1;
 }
 
-.model-status-item {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 3px;
-    padding: 10px;
-    margin-bottom: 10px;
+.ksrp-inline {
+    line-height: 30px;
+}
+
+div.ksrp-inline,
+.ksrp-card .form-table td.ksrp-inline > * {
+    vertical-align: middle;
+}
+
+div.ksrp-inline {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+}
+
+.ksrp-card .form-table td.ksrp-inline > * {
+    margin-right: 12px;
+}
+
+.ksrp-muted {
+    color: #646970;
+    font-weight: 400;
+}
+
+.ksrp-state {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 0 8px;
+    border: 1px solid #00702c;
+    color: #00702c;
+    font-size: 12px;
+    line-height: 22px;
+}
+
+.ksrp-ok {
+    color: #00702c;
+}
+
+.ksrp-ng {
+    color: #b32d2e;
+}
+
+.ksrp-key {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.ksrp-key input {
+    padding-right: 38px;
+}
+
+.ksrp-key button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 34px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #50575e;
+    cursor: pointer;
+}
+
+.ksrp-key .dashicons {
+    vertical-align: middle;
+}
+
+#ksrp-key-input {
+    margin-top: 10px;
+}
+
+.ksrp-key-first #ksrp-key-input,
+.form-table td > #ksrp-key-input:first-child {
+    margin-top: 0;
+}
+
+.ksrp-more {
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+.ksrp-more summary {
+    color: #2271b1;
+    cursor: pointer;
+}
+
+.ksrp-card .form-table td .ksrp-radios label {
+    display: block;
+    width: fit-content;
+    margin: 0 !important;
+}
+
+.ksrp-radios .ksrp-muted {
+    margin-left: 8px;
+}
+
+/* 表示形式 */
+.ksrp-shapes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ksrp-shapes label {
+    position: relative;
+    box-sizing: border-box;
+    width: 116px;
+    padding: 12px 8px 8px;
+    border: 1px solid #c3c4c7;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.ksrp-shapes label:has(input:checked) {
+    border-color: #2271b1;
+    box-shadow: inset 0 0 0 1px #2271b1;
+    color: #0a4b78;
+    font-weight: 600;
+}
+
+.ksrp-shapes label:has(input:focus-visible) {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+.ksrp-shapes input {
+    position: absolute;
+    opacity: 0;
+}
+
+.ksrp-shapes svg {
+    display: block;
+    margin: 0 auto 6px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    opacity: .7;
+}
+
+/* 色 */
+.ksrp-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+}
+
+/* 投稿タイプ・カテゴリ */
+.ksrp-checks-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0 16px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.ksrp-checks-tools {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
+.ksrp-count {
+    margin-left: 4px;
+    color: #646970;
+    font-size: 12px;
+}
+
+/* 呼び出し回数 */
+.ksrp-stats > summary {
+    border-bottom: 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ksrp-stats[open] > summary {
+    border-bottom: 1px solid #dcdcde;
+}
+
+.ksrp-stats > :not(summary) {
+    margin-right: 24px;
+    margin-left: 24px;
+}
+
+.ksrp-stats > .description {
+    margin-bottom: 20px;
+}
+
+.widefat.ksrp-stats-table {
+    width: calc(100% - 48px);
+    margin-top: 20px;
+}
+
+.ksrp-stats-table th,
+.ksrp-stats-table td {
+    text-align: right;
+}
+
+.ksrp-stats-table thead th[colspan] {
+    text-align: center;
+}
+
+.ksrp-stats-table th[rowspan],
+.ksrp-stats-table th[scope] {
+    text-align: left;
+}
+
+.ksrp-stats-table tbody tr + tr > * {
+    border-top: 1px solid #f0f0f1;
+}
+
+.ksrp-chart {
+    position: relative;
+    height: 260px;
+}
+
+/* 設定画面・編集画面の設定欄 */
+.ksrp-panel {
+    max-width: 1200px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    padding: 16px 20px;
+    margin: 20px 0;
+}
+
+.ksrp-panel > h2:first-child,
+.ksrp-panel > h3:first-child {
+    margin-top: 0;
+}
+
+.ksrp-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.ksrp-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #8c8f94;
+    vertical-align: -2px;
+}
+
+.wp-core-ui .button.ksrp-button-danger {
+    background: #b32d2e;
+    border-color: #b32d2e;
+    color: #fff;
+}
+
+.wp-core-ui .button.ksrp-button-danger:hover,
+.wp-core-ui .button.ksrp-button-danger:focus {
+    background: #8a2424;
+    border-color: #8a2424;
+    color: #fff;
+}
+
+.wp-core-ui .button.ksrp-button-on {
+    background: #00702c;
+    border-color: #00702c;
+    color: #fff;
+}
+
+.wp-core-ui .button.ksrp-button-on:hover,
+.wp-core-ui .button.ksrp-button-on:focus {
+    background: #005a23;
+    border-color: #005a23;
+    color: #fff;
+}
+
+.ksrp-table-scroll {
+    overflow-x: auto;
+}
+
+.ksrp-types th,
+.ksrp-types td,
+.ksrp-steps td {
+    vertical-align: middle;
+}
+
+.ksrp-types .ksrp-center {
+    text-align: center;
+}
+
+.ksrp-types tfoot .button {
+    margin: 2px;
+}
+
+.kashiwazaki-pt-actions .button {
+    margin: 2px 0;
+}
+
+/* 編集画面の設定欄 */
+.ksrp-main-switch {
+    padding: 4px 0 12px;
+}
+
+.ksrp-main-switch label strong {
+    font-size: 14px;
+}
+
+.ksrp-box {
+    border: 1px solid #dcdcde;
+    background: #fff;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+}
+
+#kashiwazaki-related-posts-settings .ksrp-box h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.ksrp-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     justify-content: space-between;
     align-items: center;
 }
 
-.model-status-info {
-    flex: 1;
+.ksrp-summary {
+    margin: 0 0 12px;
 }
 
-.model-status-info strong {
+.ksrp-badge {
+    display: inline-block;
+    padding: 0 6px;
+    border: 1px solid #996800;
+    background: #fcf9e8;
+    color: #614200;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ksrp-badge[hidden] {
+    display: none;
+}
+
+.ksrp-check-buttons {
+    margin-bottom: 8px;
+}
+
+.ksrp-scroll {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #dcdcde;
+    padding: 8px 10px;
+}
+
+#kashiwazaki-related-posts-settings .ksrp-scroll label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
-.model-status-info small {
-    color: #666;
+#kashiwazaki-related-posts-list {
+    border: 1px solid #dcdcde;
+    background: #f6f7f7;
+    padding: 12px 16px;
 }
 
-.usage-guide {
-    background: #f9f9f9;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    padding: 15px;
-    margin-top: 20px;
+#kashiwazaki-related-posts-list ol {
+    margin: 0 0 0 18px;
 }
 
-.usage-guide h3 {
-    margin-top: 0;
-    color: #333;
+#kashiwazaki-related-posts-list p {
+    margin: 0;
 }
 
-.usage-guide ul {
-    margin-bottom: 0;
+@media (max-width: 782px) {
+    #kashiwazaki-related-posts-settings .form-table td {
+        padding-left: 0;
+    }
 }
 
-.usage-guide code {
-    background: #333;
+/* 「?」の説明 */
+.kashiwazaki-help {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 16px;
+    height: 16px;
+    margin-left: 5px;
+    border-radius: 50%;
+    background: #787c82;
     color: #fff;
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-family: monospace;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: middle;
+    cursor: help;
 }
 
-.notice-tip {
-    background: #e3f2fd;
-    border-left: 4px solid #2196f3;
-    padding: 12px;
-    margin: 15px 0;
+.kashiwazaki-help:hover,
+.kashiwazaki-help:focus {
+    background: #2271b1;
+    outline: none;
 }
 
-.notice-warning {
-    background: #fff3e0;
-    border-left: 4px solid #ff9800;
-    padding: 12px;
-    margin: 15px 0;
+.kashiwazaki-help:focus-visible {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
 }
 
-.notice-success {
-    background: #e8f5e8;
-    border-left: 4px solid #4caf50;
-    padding: 12px;
-    margin: 15px 0;
+.kashiwazaki-help:hover::after,
+.kashiwazaki-help:focus::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: -8px;
+    top: calc(100% + 8px);
+    width: max-content;
+    max-width: 340px;
+    padding: 8px 10px;
+    background: #1d2327;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.7;
+    text-align: left;
+    white-space: pre-line;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+    z-index: 100000;
 }
 
-@media (max-width: 768px) {
-    .overview-grid {
+.kashiwazaki-help--right:hover::after,
+.kashiwazaki-help--right:focus::after {
+    left: auto;
+    right: -8px;
+}
+
+.ksrp-steps th:first-child,
+.ksrp-steps td:first-child {
+    width: 3em;
+    white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+    .ksrp-steps thead {
+        display: none;
+    }
+
+    .ksrp-steps tr,
+    .ksrp-steps td {
+        display: block;
+    }
+
+    .ksrp-steps tr {
+        padding: 10px 0;
+        border-bottom: 1px solid #dcdcde;
+    }
+
+    .ksrp-steps td,
+    .ksrp-steps td:first-child {
+        width: auto;
+        padding: 4px 12px;
+        white-space: normal;
+    }
+
+    .ksrp-panel code {
+        overflow-wrap: anywhere;
+    }
+
+    .ksrp-types {
+        min-width: 860px;
+    }
+}
+
+/* 設定画面のほかの部品 */
+.ksrp-wrap .ksrp-button-group {
+    margin: 0 0 28px;
+}
+
+.ksrp-shapes input[type="radio"] {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.ksrp-types .button {
+    white-space: nowrap;
+}
+
+.ksrp-types th,
+.ksrp-types td {
+    padding: 12px 10px;
+}
+
+.kashiwazaki-pt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.kashiwazaki-pt-actions .button {
+    margin: 0;
+}
+
+.ksrp-types tfoot .button-link {
+    margin: 0 4px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.ksrp-steps td:nth-child(3) {
+    white-space: nowrap;
+}
+
+@media (min-width: 1300px) {
+    .kashiwazaki-pt-actions {
+        flex-wrap: nowrap;
+    }
+
+    .ksrp-types {
+        font-size: 13px;
+    }
+
+    .ksrp-types th,
+    .ksrp-types td {
+        padding: 12px 8px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 782px) {
+    .ksrp-card .form-table th {
+        width: auto;
+        padding: 14px 16px 0;
+    }
+
+    .ksrp-card .form-table td {
+        padding: 6px 16px 16px;
+    }
+
+    .ksrp-card-head,
+    .ksrp-card > summary,
+    .ksrp-card-foot {
+        padding: 12px 16px;
+    }
+
+    .ksrp-card input[type="number"] {
+        display: inline-block;
+        width: 84px;
+    }
+
+    .ksrp-card select,
+    .ksrp-key {
+        max-width: 100%;
+    }
+
+    .ksrp-radios .ksrp-muted {
+        display: block;
+        margin-left: 34px;
+    }
+
+    .ksrp-checks-list {
         grid-template-columns: 1fr;
     }
 
-    .weight-grid {
-        grid-template-columns: 1fr;
+    .ksrp-stats > :not(summary) {
+        margin-right: 16px;
+        margin-left: 16px;
     }
 
-    .model-status-item {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
+    .widefat.ksrp-stats-table {
+        width: calc(100% - 32px);
     }
 }

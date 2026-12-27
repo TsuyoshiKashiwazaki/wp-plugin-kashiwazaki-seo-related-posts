@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>共通設定 - Kashiwazaki SEO Related Posts マニュアル</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <title>共通設定（画面の全体） - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="サイト全体の基本になる設定です。">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
@@ -12,128 +13,144 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Related Posts</h2>
-        <span class="version">v1.0.4</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li class="section-label">はじめに</li>
         <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
         <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
         <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
-        <li class="section-label">設定画面</li>
-        <li><a href="api-settings.html">AIのAPI設定</a></li>
-        <li class="active"><a href="common-settings.html">共通設定</a></li>
-        <li><a href="post-type-settings.html">投稿タイプ別設定</a></li>
-        <li><a href="post-settings.html">記事ごとの設定</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li class="active"><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
         <li class="section-label">使いこなす</li>
-        <li><a href="priority.html">設定の優先順位と反映</a></li>
-        <li><a href="display.html">表示形式とカラーテーマ</a></li>
-        <li><a href="shortcode.html">ショートコード・ウィジェット</a></li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
         <li><a href="cache-cost.html">キャッシュと費用</a></li>
-        <li class="section-label">困ったとき</li>
-        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
         <li><a href="faq.html">よくある質問</a></li>
-        <li><a href="reference.html">技術仕様・セキュリティ</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
         <li><a href="changelog.html">変更履歴</a></li>
     </ul>
 </nav>
 
 <main class="content">
-    <h1>共通設定</h1>
-    <p class="lead">「🌐 共通設定」タブでは、サイト全体の初期値を決めます。投稿タイプ別のカスタム設定や記事ごとの設定が無いところで、この値が使われます。</p>
+    <h1>共通設定（画面の全体）</h1>
+    <p class="lead">サイト全体の基本になる設定です。ここで決めた値は、投稿タイプ別のカスタム設定や記事ごとの設定で変えていない、すべての記事に使われます。</p>
     <div class="page-toc">
         <div class="page-toc-title">このページの内容</div>
         <ol>
-            <li><a href="#s1">関連記事の検索範囲（関連記事に選ぶ記事の範囲）</a></li>
-            <li><a href="#s2">件数とキャッシュ</a></li>
-            <li><a href="#s3">見た目と挿入位置</a></li>
-            <li><a href="#s4">保存とリセット</a></li>
+            <li><a href="#s1">画面の見方</a></li>
+            <li><a href="#s2">保存する</a></li>
+            <li><a href="#s3">初期値にリセット</a></li>
         </ol>
     </div>
 
+<h2 id="s1">画面の見方</h2>
 
-<div class="callout callout-warning">
-    <div class="callout-title">変えても、保存済みの記事には効かないことがあります</div>
-    <p>記事を編集画面で保存すると、そのときの設定値が記事に残ります。共通設定を変えても、記事に残った値のほうが優先されます。変えた値を既存の記事に効かせる方法は「<a href="priority.html">設定の優先順位と反映</a>」を見てください。</p>
+<figure class="screenshot">
+    <img src="images/screenshots/10-common-full.png" alt="「共通設定」タブの全体（写真は、グリッド・6 件に変えた例です）" class="lightbox-trigger" loading="lazy">
+    <figcaption>「共通設定」タブの全体（写真は、グリッド・6 件に変えた例です）</figcaption>
+</figure>
+
+<table class="widefat">
+    <thead><tr><th>枠</th><th>項目</th><th>決めること</th><th>初めの値</th><th>くわしい説明</th></tr></thead>
+    <tbody>
+        <tr><td>見た目</td><td>表示形式</td><td>リスト・グリッド・スライダー</td><td>リスト</td><td><a href="display.html">表示形式</a></td></tr>
+        <tr><td>見た目</td><td>一度に見せる枚数</td><td>スライダーで見せる枚数（スライダーのときだけ出ます）</td><td>3・2・1</td><td><a href="slider.html">スライダーの枚数</a></td></tr>
+        <tr><td>見た目</td><td>色</td><td>6 つの色</td><td>ブルー</td><td><a href="color-theme.html">色</a></td></tr>
+        <tr><td>見た目</td><td>表示する数</td><td>何件出すか</td><td>5 件</td><td><a href="max-posts.html">表示する数と候補の数</a></td></tr>
+        <tr><td>見た目</td><td>見出し</td><td>欄の上に出す文字と、見出しの段階</td><td>関連記事・H2</td><td><a href="heading.html">見出し</a></td></tr>
+        <tr><td>見た目</td><td>出す場所</td><td>本文のどこに入れるか</td><td>記事の後</td><td><a href="insert-position.html">出す場所</a></td></tr>
+        <tr><td>関連記事に選ぶ範囲</td><td>投稿タイプ・カテゴリ</td><td>どの記事を関連記事に選ぶか</td><td>投稿・全カテゴリ</td><td><a href="search-range.html">関連記事に選ぶ範囲</a></td></tr>
+        <tr><td>選び直しの間隔</td><td>キャッシュ有効期限</td><td>選んだ結果を使い回す時間</td><td>24 時間</td><td><a href="cache-lifetime.html">キャッシュ有効期限</a></td></tr>
+        <tr><td>選び直しの間隔</td><td>GPT に渡す候補</td><td>GPT に渡す候補の数</td><td>20 件</td><td><a href="max-posts.html">表示する数と候補の数</a></td></tr>
+    </tbody>
+</table>
+
+<h2 id="s2">保存する</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>変えたい項目を変えます。</p></div>
 </div>
 
-<h2 id="s1">関連記事の検索範囲（関連記事に選ぶ記事の範囲）</h2>
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>下の「共通設定を保存」を押します。</p></div>
+</div>
 
 <figure class="screenshot">
-    <img src="images/screenshots/common-01-range.png" alt="関連記事の検索範囲" class="lightbox-trigger">
+    <img src="images/screenshots/10-buttons.png" alt="下のボタン" class="lightbox-trigger" loading="lazy">
+    <figcaption>下のボタン</figcaption>
 </figure>
-
-<p>どの記事を関連記事の候補にするかを決めます。関連記事を<strong>表示するページ</strong>を決める設定ではありません（表示するかどうかは記事ごとの「この記事で関連記事を表示する」で決まります）。</p>
-
-<table>
-    <thead><tr><th style="width:25%;">項目</th><th>説明</th></tr></thead>
-    <tbody>
-        <tr><td>📄 投稿タイプ</td><td>チェックした投稿タイプの記事だけが候補になります。たとえば「ブログ」だけにチェックすると、関連記事欄にはブログの記事しか出ません。</td></tr>
-        <tr><td>📁 カテゴリ</td><td>チェックしたカテゴリの記事だけが候補になります。<strong>何もチェックしなければ全カテゴリ</strong>が対象です。</td></tr>
-        <tr><td>全チェック / 全解除 / リセット</td><td>チェックをまとめて入れる・外す・保存済みの状態に戻すボタンです（保存は「共通設定を保存」で行います）。</td></tr>
-    </tbody>
-</table>
-
-<h2 id="s2">件数とキャッシュ</h2>
 
 <figure class="screenshot">
-    <img src="images/screenshots/common-02-numbers.png" alt="最大表示記事数・AI分析用候補数追加・キャッシュ有効期限" class="lightbox-trigger">
+    <img src="images/screenshots/10-saved.png" alt="保存できたときのメッセージ" class="lightbox-trigger" loading="lazy">
+    <figcaption>保存できたときのメッセージ</figcaption>
 </figure>
 
-<table>
-    <thead><tr><th style="width:25%;">項目</th><th>説明</th><th style="width:15%;">初期値</th></tr></thead>
-    <tbody>
-        <tr><td>📊 デフォルト最大表示記事数</td><td>1 つの記事に表示する関連記事の数です（1〜20）。</td><td>5</td></tr>
-        <tr><td>🤖 AI分析用候補数追加</td><td>GPT を使う方式で、GPT に渡す候補を表示件数より何件多くするかです。例：表示 5 件・この値 20 なら、25 件の候補から GPT が 5 件を選びます。<strong>「意味の近さで選ぶ」では使いません。</strong></td><td>20</td></tr>
-        <tr><td>💾 キャッシュ有効期限</td><td>選んだ関連記事を記事ごとに保存しておく時間です（1〜8,760 時間＝365 日）。期限が過ぎると、次にその記事が表示されたときに選び直します。「▶ 現在のキャッシュ情報」で、投稿タイプごとのキャッシュ数を確認できます。</td><td>24 時間</td></tr>
-    </tbody>
-</table>
+<p>保存すると、次に記事が表示されたときから新しい値になります。キャッシュを消す必要はありません。</p>
+
+<div class="callout callout-note">
+    <div class="callout-title">変えても見た目が変わらない記事があるとき</div>
+    <p>その記事や投稿タイプに、別の値が決めてあります。<a href="priority.html">設定の優先順位</a>を見てください。</p>
+</div>
+
+<h2 id="s3">初期値にリセット</h2>
+
+<p>このタブの値だけを、初めの値に戻します。APIキー・投稿タイプ別設定・記事ごとの設定はそのままです。</p>
+
+<p>押すと、確認の窓が出ます。「OK」を押すと戻ります。</p>
 
 <figure class="screenshot">
-    <img src="images/screenshots/common-04-tooltip.png" alt="キャッシュ有効期限のツールチップ" class="lightbox-trigger">
-    <figcaption>「?」にマウスを乗せると説明が出ます</figcaption>
+    <img src="images/screenshots/10-reset.png" alt="戻したときのメッセージ" class="lightbox-trigger" loading="lazy">
+    <figcaption>戻したときのメッセージ</figcaption>
 </figure>
-
-<h2 id="s3">見た目と挿入位置</h2>
-
-<figure class="screenshot">
-    <img src="images/screenshots/common-03-display.png" alt="表示形式・カラーテーマ・見出し・挿入位置・スライダー表示数" class="lightbox-trigger">
-</figure>
-
-<table>
-    <thead><tr><th style="width:25%;">項目</th><th>説明</th><th style="width:15%;">初期値</th></tr></thead>
-    <tbody>
-        <tr><td>🎨 デフォルト表示形式</td><td>リスト・グリッド・スライダーから選びます（見本は「<a href="display.html">表示形式とカラーテーマ</a>」）。</td><td>リスト</td></tr>
-        <tr><td>🎨 カラーテーマ</td><td>見出しの線やボタンの色です。ブルー・オレンジ・グリーン・パープル・レッド・ホワイトの 6 色。</td><td>ブルー</td></tr>
-        <tr><td>📝 関連記事見出し</td><td>関連記事欄の上に出す見出しの文字です。</td><td>関連記事</td></tr>
-        <tr><td>🏷️ 見出しタグ</td><td>見出しの HTML タグです（H2・H3・H4・DIV）。記事の見出しの階層に合わせて選びます。</td><td>H2</td></tr>
-        <tr><td>📍 デフォルト挿入位置</td><td>関連記事を本文のどこに自動で入れるかです。記事の前・記事の後・最初の段落の後。</td><td>記事の後</td></tr>
-        <tr><td>📱 スライダー表示数</td><td>表示形式がスライダーのとき、一度に見せる記事の数です（デスクトップ 1〜6、タブレット 1〜4、モバイル 1〜2）。</td><td>3 / 2 / 1</td></tr>
-    </tbody>
-</table>
-
-<h2 id="s4">保存とリセット</h2>
-
-<figure class="screenshot">
-    <img src="images/screenshots/common-05-buttons.png" alt="共通設定を保存と初期値にリセット" class="lightbox-trigger">
-</figure>
-
-<table>
-    <thead><tr><th style="width:25%;">ボタン</th><th>説明</th></tr></thead>
-    <tbody>
-        <tr><td>共通設定を保存</td><td>このタブの値を保存します。</td></tr>
-        <tr><td>初期値にリセット</td><td>このタブの値を初期値に戻します。APIキーと投稿タイプ別のカスタム設定はそのままです。</td></tr>
-    </tbody>
-</table>
 
     <nav class="page-nav">
-        <a href="api-settings.html" class="prev">&laquo; AIのAPI設定</a>
-        <a href="post-type-settings.html" class="next">投稿タイプ別設定 &raquo;</a>
+        <a href="api-stats.html" class="prev">OpenAI の呼び出し回数</a>
+        <a href="search-range.html" class="next">関連記事に選ぶ範囲</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.4</p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
     </footer>
 </main>
 

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使うモデル - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="記事を数字に変える「Embedding モデル」と、記事を選ぶ「GPT モデル」を選びます。">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Related Posts</h2>
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li class="section-label">はじめに</li>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
+        <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
+        <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li class="active"><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
+        <li class="section-label">使いこなす</li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="cache-cost.html">キャッシュと費用</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
+        <li><a href="changelog.html">変更履歴</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>使うモデル</h1>
+    <p class="lead">記事を数字に変える「Embedding モデル」と、記事を選ぶ「GPT モデル」を選びます。</p>
+    <div class="page-toc">
+        <div class="page-toc-title">このページの内容</div>
+        <ol>
+            <li><a href="#s1">Embedding モデル</a></li>
+            <li><a href="#s2">GPT モデル</a></li>
+            <li><a href="#s3">一覧を新しくする</a></li>
+        </ol>
+    </div>
+
+<h2 id="s1">Embedding モデル</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/06-model-embedding.png" alt="初めは text-embedding-3-small です" class="lightbox-trigger" loading="lazy">
+    <figcaption>初めは text-embedding-3-small です</figcaption>
+</figure>
+
+<p>記事の内容を数字に変えるモデルです。初めの <code>text-embedding-3-small</code>（推奨）で十分に使えます。</p>
+
+<div class="callout callout-warning">
+    <div class="callout-title">変えると、全記事のベクトルを作り直します</div>
+    <p>違うモデルで作った数字どうしは比べられないためです。記事の数だけ、作り直しの費用と時間がかかります。変えたら「<a href="vectors.html">未作成の記事をまとめて作成</a>」を押してください。</p>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/06-model-embedding-tip.png" alt="「?」を開いたところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>「?」を開いたところ</figcaption>
+</figure>
+
+<h2 id="s2">GPT モデル</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/06-model-gpt.png" alt="GPT モデルの選択" class="lightbox-trigger" loading="lazy">
+    <figcaption>GPT モデルの選択</figcaption>
+</figure>
+
+<p>「意味の近さで候補を絞り、GPT が最終的に選ぶ」と「従来の方式」で使います。「意味の近さで選ぶ」では使わないので、この項目は出ません。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/06-model-gpt-changed.png" alt="別のモデルを選んだところ。保存するときに、使えるかを確かめます" class="lightbox-trigger" loading="lazy">
+    <figcaption>別のモデルを選んだところ。保存するときに、使えるかを確かめます</figcaption>
+</figure>
+
+<ul>
+    <li>保存するときに、選んだモデルを 1 回だけ試しに使います。</li>
+    <li>使えないモデルなら、メッセージを出して、前のモデルのままにします。</li>
+</ul>
+
+<figure class="screenshot">
+    <img src="images/screenshots/06-model-gpt-tip.png" alt="「?」を開いたところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>「?」を開いたところ</figcaption>
+</figure>
+
+<h2 id="s3">一覧を新しくする</h2>
+
+<p>使えるモデルの一覧は、1 日 1 回、自動で取り直します。新しいモデルをすぐに使いたいときは、モデルの右の「一覧を更新」を押します。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/06-model-refreshed.png" alt="取り直すと、件数と時刻が出ます" class="lightbox-trigger" loading="lazy">
+    <figcaption>取り直すと、件数と時刻が出ます</figcaption>
+</figure>
+
+    <nav class="page-nav">
+        <a href="selection-mode.html" class="prev">関連記事の選び方</a>
+        <a href="vectors.html" class="next">ベクトルの作成</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

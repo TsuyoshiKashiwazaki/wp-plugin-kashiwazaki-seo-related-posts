@@ -254,7 +254,16 @@ class KashiwazakiSEORelatedPosts_SimilarityCalculator {
             return 0;
         }
 
-        $distance = levenshtein($str1, $str2);
+        // levenshtein() はバイト単位で数えるため、出てくる文字を 1 文字 1 バイトに置き換えてから比べる
+        $chars = array_values(array_unique(array_merge(preg_split('//u', $str1, -1, PREG_SPLIT_NO_EMPTY), preg_split('//u', $str2, -1, PREG_SPLIT_NO_EMPTY))));
+        if (empty($chars) || count($chars) > 255) {
+            return 0;
+        }
+        $map = array();
+        foreach ($chars as $index => $char) {
+            $map[$char] = chr($index + 1);
+        }
+        $distance = levenshtein(strtr($str1, $map), strtr($str2, $map));
         $max_len = max($len1, $len2);
 
         return 1 - ($distance / $max_len);

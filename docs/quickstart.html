@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>はじめての設定 - Kashiwazaki SEO Related Posts マニュアル</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <meta name="description" content="5 つの手順で、記事の下に関連記事が出るようになります。">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
@@ -12,195 +13,245 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Related Posts</h2>
-        <span class="version">v1.0.4</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li class="section-label">はじめに</li>
         <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
         <li class="active"><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
         <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
-        <li class="section-label">設定画面</li>
-        <li><a href="api-settings.html">AIのAPI設定</a></li>
-        <li><a href="common-settings.html">共通設定</a></li>
-        <li><a href="post-type-settings.html">投稿タイプ別設定</a></li>
-        <li><a href="post-settings.html">記事ごとの設定</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
         <li class="section-label">使いこなす</li>
-        <li><a href="priority.html">設定の優先順位と反映</a></li>
-        <li><a href="display.html">表示形式とカラーテーマ</a></li>
-        <li><a href="shortcode.html">ショートコード・ウィジェット</a></li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
         <li><a href="cache-cost.html">キャッシュと費用</a></li>
-        <li class="section-label">困ったとき</li>
-        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
         <li><a href="faq.html">よくある質問</a></li>
-        <li><a href="reference.html">技術仕様・セキュリティ</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
         <li><a href="changelog.html">変更履歴</a></li>
     </ul>
 </nav>
 
 <main class="content">
     <h1>はじめての設定</h1>
-    <p class="lead">インストールしてから、記事に関連記事が表示されるまでの手順です。4 ステップ、10 分ほどで終わります。</p>
+    <p class="lead">5 つの手順で、記事の下に関連記事が出るようになります。「使い方」タブを見ながら、上から順に進めます。</p>
     <div class="page-toc">
         <div class="page-toc-title">このページの内容</div>
         <ol>
-            <li><a href="#s1">ステップ 1：プラグインを有効化する</a></li>
-            <li><a href="#s2">ステップ 2：OpenAI の APIキーを入れる</a></li>
-            <li><a href="#s3">ステップ 3：記事のベクトルを作る</a></li>
-            <li><a href="#s4">ステップ 4：記事で関連記事を表示する</a></li>
-            <li><a href="#s5">表示を確かめる</a></li>
-            <li><a href="#s6">次に読むページ</a></li>
+            <li><a href="#s1">全体の流れ</a></li>
+            <li><a href="#s2">手順 1：OpenAI の APIキーを入れる</a></li>
+            <li><a href="#s3">手順 2：記事のベクトルを作る</a></li>
+            <li><a href="#s4">手順 3：件数と見た目を決める</a></li>
+            <li><a href="#s5">手順 4：設定欄を出す投稿タイプを選ぶ</a></li>
+            <li><a href="#s6">手順 5：記事の表示を ON にする</a></li>
+            <li><a href="#s7">できあがり</a></li>
         </ol>
     </div>
 
+<h2 id="s1">全体の流れ</h2>
 
 <figure class="infographic">
-    <img src="images/infographics/ig-05-quickstart.png" alt="はじめての設定 4 ステップ" class="lightbox-trigger">
+    <img src="images/infographics/ig-05-quickstart.png" alt="はじめての設定の 5 つの手順" class="lightbox-trigger">
+    <figcaption>はじめての設定の 5 つの手順</figcaption>
 </figure>
 
-<h2 id="s1">ステップ 1：プラグインを有効化する</h2>
-
-<div class="step">
-    <span class="step-number">1</span>
-    <div class="step-body">
-        <p>管理画面の「プラグイン」→「新規追加」→「プラグインのアップロード」で zip ファイルをアップロードし、「今すぐインストール」→「有効化」を押します。</p>
-    </div>
-</div>
-<div class="step">
-    <span class="step-number">2</span>
-    <div class="step-body">
-        <p>左メニューに「Kashiwazaki SEO Related Posts」が追加されます。クリックすると設定画面が開きます。</p>
-    </div>
-</div>
+<p>「使い方」タブに同じ手順があり、今どこまで終わっているかが分かります。</p>
 
 <figure class="screenshot">
-    <img src="images/screenshots/00-menu-location.png" alt="管理画面メニューの位置" class="lightbox-trigger">
-    <figcaption>左メニューの「Kashiwazaki SEO Related Posts」</figcaption>
-</figure>
-
-<h2 id="s2">ステップ 2：OpenAI の APIキーを入れる</h2>
-
-<div class="step">
-    <span class="step-number">1</span>
-    <div class="step-body">
-        <p><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI Platform の API keys</a> で APIキーを作ります（sk- で始まる文字列）。</p>
-    </div>
-</div>
-<div class="step">
-    <span class="step-number">2</span>
-    <div class="step-body">
-        <p>設定画面の「🤖 AIのAPI設定」タブを開き、「OpenAI API キー」に貼り付けます。</p>
-    </div>
-</div>
-<div class="step">
-    <span class="step-number">3</span>
-    <div class="step-body">
-        <p>「関連記事の選び方」は <strong>意味の近さで選ぶ（推奨）</strong> のままにして、「API設定を保存」を押します。保存後は「設定済み: sk-********abcd」のように、キーの先頭と末尾だけが表示されます。</p>
-    </div>
-</div>
-
-<figure class="screenshot">
-    <img src="images/screenshots/api-01-settings.png" alt="AIのAPI設定タブ" class="lightbox-trigger">
-    <figcaption>「🤖 AIのAPI設定」タブ</figcaption>
-</figure>
-
-<div class="callout callout-tip">
-    <div class="callout-title">キーをデータベースに置きたくない場合</div>
-    <p>wp-config.php に <code>define('KASHIWAZAKI_SEO_RELATED_POSTS_OPENAI_API_KEY', 'sk-...');</code> と書くと、設定画面で入力しなくてもそのキーを使います。</p>
-</div>
-
-<h2 id="s3">ステップ 3：記事のベクトルを作る</h2>
-
-<p>「意味の近さ」で選ぶには、記事ごとに内容を表す数値（ベクトル）が必要です。</p>
-
-<div class="step">
-    <span class="step-number">1</span>
-    <div class="step-body">
-        <p>同じタブの「ベクトルの作成状況」で <strong>「未作成の記事をまとめて作成」</strong> を押します。</p>
-    </div>
-</div>
-<div class="step">
-    <span class="step-number">2</span>
-    <div class="step-body">
-        <p>「369 / 369 件 作成済み」のように、左右の数が同じになれば完了です。数百件なら数十秒で終わります。費用は数百件でも 1 円未満です。</p>
-    </div>
-</div>
-
-<figure class="screenshot">
-    <img src="images/screenshots/api-05-vectors.png" alt="ベクトルの作成状況" class="lightbox-trigger">
-    <figcaption>ベクトルの作成状況</figcaption>
+    <img src="images/screenshots/02-guide-steps-start.png" alt="「使い方」タブ。終わった手順には緑の印が付きます" class="lightbox-trigger" loading="lazy">
+    <figcaption>「使い方」タブ。終わった手順には緑の印が付きます</figcaption>
 </figure>
 
 <div class="callout callout-note">
-    <div class="callout-title">ボタンを押さなくても作られます</div>
-    <p>ベクトルはバックグラウンド（WP-Cron）でも順に作られ、記事を公開・更新したときにも自動で作り直されます。ボタンは「今すぐ全部作る」ためのものです。</p>
+    <div class="callout-title">APIキーが無いとき</div>
+    <p>手順 1 と 2 を飛ばして、手順 3 から始められます。その場合は、タグ・カテゴリ・記事名の一致で関連記事を選びます。APIキーは後からでも入れられます。</p>
 </div>
 
-<h2 id="s4">ステップ 4：記事で関連記事を表示する</h2>
+<h2 id="s2">手順 1：OpenAI の APIキーを入れる</h2>
 
-<p>関連記事は、記事ごとの「この記事で関連記事を表示する」が ON の記事にだけ表示されます。どちらかの方法で ON にします。</p>
-
-<h3>方法 A：投稿タイプの全記事をまとめて ON にする</h3>
 <div class="step">
     <span class="step-number">1</span>
-    <div class="step-body">
-        <p>「📋 投稿タイプ別設定」タブを開き、表示したい投稿タイプの「関連記事を表示」にチェックを入れて「表示設定を保存」を押します。</p>
-    </div>
+    <div class="step-body"><p>設定画面の「AIのAPI設定」タブを開きます。</p></div>
 </div>
+
 <div class="step">
     <span class="step-number">2</span>
-    <div class="step-body">
-        <p>その行の緑のボタン <strong>「すべて有効化」</strong> を押します。その投稿タイプの今ある全記事が ON になります。</p>
-    </div>
+    <div class="step-body"><p>「APIキー」に、<code>sk-</code> で始まるキーを貼り付けます。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p>下の「API設定を保存」を押します。</p></div>
 </div>
 
 <figure class="screenshot">
-    <img src="images/screenshots/pt-02-table.png" alt="投稿タイプ別設定の表" class="lightbox-trigger">
-    <figcaption>「すべて有効化」は「関連記事を表示」にチェックが入った投稿タイプに表示されます</figcaption>
+    <img src="images/screenshots/04-key-filled.png" alt="キーを貼り付けたところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>キーを貼り付けたところ</figcaption>
 </figure>
 
-<h3>方法 B：記事ごとに ON にする</h3>
+<figure class="screenshot">
+    <img src="images/screenshots/04-key-saved.png" alt="保存すると「設定済み」と出て、キーの先頭と末尾だけが見えます" class="lightbox-trigger" loading="lazy">
+    <figcaption>保存すると「設定済み」と出て、キーの先頭と末尾だけが見えます</figcaption>
+</figure>
+
+<p>キーの作り方は <a href="api-key.html">OpenAI の APIキー</a>で説明しています。</p>
+
+<h2 id="s3">手順 2：記事のベクトルを作る</h2>
+
+<p>ベクトルは、記事の内容を表す数字の並びです。内容の近い記事を探すのに使います。</p>
+
 <div class="step">
     <span class="step-number">1</span>
-    <div class="step-body">
-        <p>記事の編集画面の下にある「🔗 Kashiwazaki SEO Related Posts」欄で、<strong>「この記事で関連記事を表示する」</strong> にチェックを入れて記事を保存します。</p>
-    </div>
+    <div class="step-body"><p>同じタブの「記事のベクトル」で「未作成の記事をまとめて作成」を押します。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>左右の数字がそろい、「完了しました」と出れば終わりです。</p></div>
 </div>
 
 <figure class="screenshot">
-    <img src="images/screenshots/post-01-metabox.png" alt="記事の編集画面の関連記事の設定欄" class="lightbox-trigger">
-    <figcaption>記事の編集画面の関連記事の設定欄</figcaption>
+    <img src="images/screenshots/07-vec-start.png" alt="押す前。0 件です" class="lightbox-trigger" loading="lazy">
+    <figcaption>押す前。0 件です</figcaption>
 </figure>
-
-<div class="callout callout-warning">
-    <div class="callout-title">これから作る記事は OFF で始まります</div>
-    <p>「すべて有効化」が ON にするのは、押した時点で存在する記事だけです。新しい記事を公開するときは、編集画面でチェックを入れてください。</p>
-</div>
-
-<h2 id="s5">表示を確かめる</h2>
-
-<p>記事を開くと、本文の後（初期設定）に関連記事が表示されます。表示形式や色は「<a href="common-settings.html">共通設定</a>」で変えられます。</p>
 
 <figure class="screenshot">
-    <img src="images/screenshots/front-slider.png" alt="関連記事の表示例（スライダー）" class="lightbox-trigger">
-    <figcaption>表示例（スライダー・オレンジ）</figcaption>
+    <img src="images/screenshots/07-vec-done.png" alt="終わったところ。左右の数がそろいました" class="lightbox-trigger" loading="lazy">
+    <figcaption>終わったところ。左右の数がそろいました</figcaption>
 </figure>
 
-<h2 id="s6">次に読むページ</h2>
-<ul>
-    <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a>：何をもとに選んでいるか、費用はどこでかかるか</li>
-    <li><a href="priority.html">設定の優先順位と反映</a>：設定を変えたのに記事に効かないときに読むページ</li>
-    <li><a href="display.html">表示形式とカラーテーマ</a>：見た目の選び方</li>
-</ul>
+<h2 id="s4">手順 3：件数と見た目を決める</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>「共通設定」タブを開きます。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>表示形式・色・表示する数などを選びます。迷ったら、そのままでかまいません。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p>下の「共通設定を保存」を押します。</p></div>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/10-look.png" alt="「見た目」の枠。表示形式・色・数・見出し・出す場所を選びます" class="lightbox-trigger" loading="lazy">
+    <figcaption>「見た目」の枠。表示形式・色・数・見出し・出す場所を選びます</figcaption>
+</figure>
+
+<h2 id="s5">手順 4：設定欄を出す投稿タイプを選ぶ</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>「投稿タイプ別設定」タブを開きます。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>関連記事を使う投稿タイプの「編集画面に設定欄を出す」にチェックを入れます。最初から「投稿」にチェックが入っています。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p>チェックを変えたら「表の設定を保存」を押します。</p></div>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/12-types-table.png" alt="投稿タイプごとの表" class="lightbox-trigger" loading="lazy">
+    <figcaption>投稿タイプごとの表</figcaption>
+</figure>
+
+<h2 id="s6">手順 5：記事の表示を ON にする</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>同じ表の「すべて有効化」（緑のボタン）を押します。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>確認の窓で「OK」を押します。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p>「表示 ON / 公開記事」の左の数が増えます。</p></div>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/12-types-off.png" alt="押す前。ON の記事は 0 件です" class="lightbox-trigger" loading="lazy">
+    <figcaption>押す前。ON の記事は 0 件です</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/12-types-on.png" alt="押した後。20 件すべてが ON になりました" class="lightbox-trigger" loading="lazy">
+    <figcaption>押した後。20 件すべてが ON になりました</figcaption>
+</figure>
+
+<div class="callout callout-tip">
+    <div class="callout-title">これから書く記事にも出したいとき</div>
+    <p>同じ表の「新しい記事は最初から ON」にもチェックを入れて「表の設定を保存」を押します。くわしくは<a href="auto-enable.html">新しい記事を最初から ON にする</a>。</p>
+</div>
+
+<h2 id="s7">できあがり</h2>
+
+<p>記事を開くと、本文の下に関連記事が出ます。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/21-grid-pc.png" alt="表示形式をグリッド、件数を 6 件にしたときの関連記事" class="lightbox-trigger" loading="lazy">
+    <figcaption>表示形式をグリッド、件数を 6 件にしたときの関連記事</figcaption>
+</figure>
+
+<p>続けて<a href="check.html">設定したら確認すること</a>で、正しく出ているかを見てください。</p>
 
     <nav class="page-nav">
-        <a href="index.html" class="prev">&laquo; 概要</a>
-        <a href="how-it-works.html" class="next">関連記事が選ばれる仕組み &raquo;</a>
+        <a href="install.html" class="prev">インストールと有効化</a>
+        <a href="check.html" class="next">設定したら確認すること</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.4</p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
     </footer>
 </main>
 

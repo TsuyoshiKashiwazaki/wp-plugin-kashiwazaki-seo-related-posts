@@ -154,7 +154,7 @@ class KashiwazakiSEORelatedPosts_Embeddings {
      * 一覧には用途の情報が無いため名前で絞る。実際に使えるかは保存時に API を 1 回呼んで確かめる
      */
     private function filter_chat_models($list) {
-        $exclude = array('embedding', 'audio', 'realtime', 'tts', 'transcribe', 'image', 'search', 'moderation', 'instruct', 'dall-e', 'whisper', 'codex', 'computer-use', 'deep-research', 'sora');
+        $exclude = array('embedding', 'audio', 'realtime', 'tts', 'transcribe', 'image', 'search', 'moderation', 'instruct', 'dall-e', 'whisper', 'codex', 'computer-use', 'deep-research', 'sora', 'healthcare');
         $models = array();
         foreach ($list as $item) {
             if (!is_array($item) || !isset($item['id']) || !self::is_valid_model_id($item['id'])) {
@@ -367,7 +367,7 @@ class KashiwazakiSEORelatedPosts_Embeddings {
 
         foreach (array_unique(array_map('absint', $post_ids)) as $post_id) {
             $post = $post_id ? get_post($post_id) : null;
-            if (!$post || $post->post_status !== 'publish' || !in_array($post->post_type, $embeddable_types, true)) {
+            if (!kashiwazaki_seo_related_posts_is_listable($post) || !in_array($post->post_type, $embeddable_types, true)) {
                 $summary['skipped']++;
                 continue;
             }
@@ -465,7 +465,7 @@ class KashiwazakiSEORelatedPosts_Embeddings {
         if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {
             return;
         }
-        if (!$post || $post->post_status !== 'publish' || !in_array($post->post_type, $this->get_embeddable_post_types(), true)) {
+        if (!kashiwazaki_seo_related_posts_is_listable($post) || !in_array($post->post_type, $this->get_embeddable_post_types(), true)) {
             return;
         }
         if (!$this->is_enabled()) {
@@ -514,6 +514,7 @@ class KashiwazakiSEORelatedPosts_Embeddings {
             $query = new WP_Query(array(
                 'post_type' => $this->get_embeddable_post_types(),
                 'post_status' => 'publish',
+                'has_password' => false,
                 'posts_per_page' => 200,
                 'paged' => $paged,
                 'orderby' => 'ID',
@@ -562,7 +563,7 @@ class KashiwazakiSEORelatedPosts_Embeddings {
 
         $placeholders = implode(',', array_fill(0, count($types), '%s'));
         $total = (int) $wpdb->get_var($wpdb->prepare(
-            "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($placeholders)",
+            "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_password = '' AND post_type IN ($placeholders)",
             $types
         ));
 
@@ -572,7 +573,7 @@ class KashiwazakiSEORelatedPosts_Embeddings {
             "SELECT COUNT(*) FROM {$wpdb->postmeta} pm
              INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
              WHERE pm.meta_key = %s AND pm.meta_value LIKE %s AND pm.meta_value LIKE %s
-             AND p.post_status = 'publish' AND p.post_type IN ($placeholders)",
+             AND p.post_status = 'publish' AND p.post_password = '' AND p.post_type IN ($placeholders)",
             array_merge(array(self::META_KEY, $like, '%' . $wpdb->esc_like(serialize('vector')) . '%'), $types)
         ));
 
@@ -631,6 +632,23 @@ class KashiwazakiSEORelatedPosts_Embeddings {
     }
 
     /**
+     * ベクトルを作れない記事か（パスワード付き・本文もタイトルも空・OpenAI が受け付けなかった）。
+     * 待っても作られないので、文字の一致で選んだ結果をそのまま保存してよい
+     */
+    public function cannot_embed($post_id) {
+        $post = get_post($post_id);
+        if (!$post || $post->post_password !== '' || !in_array($post->post_type, $this->get_embeddable_post_types(), true)) {
+            return true;
+        }
+        $text = $this->build_source_text($post);
+        if ($text === '') {
+            return true;
+        }
+        $model = $this->get_model();
+        return $this->is_failed(get_post_meta($post_id, self::META_KEY, true), $model, $this->source_hash($model, $text));
+    }
+
+    /**
      * 意味の近い記事を探す
      *
      * @param int   $post_id 基準の記事
@@ -664,6 +682,7 @@ class KashiwazakiSEORelatedPosts_Embeddings {
         $args = array(
             'post_type' => $post_types,
             'post_status' => 'publish',
+            'has_password' => false,
             'posts_per_page' => self::MAX_COMPARE,
             'post__not_in' => $exclude,
             'fields' => 'ids',

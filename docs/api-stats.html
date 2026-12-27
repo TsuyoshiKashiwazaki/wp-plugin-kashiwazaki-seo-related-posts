@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI の呼び出し回数 - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="OpenAI を何回使ったかを、成功と失敗に分けて見られます。">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Related Posts</h2>
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li class="section-label">はじめに</li>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
+        <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
+        <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li class="active"><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
+        <li class="section-label">使いこなす</li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="cache-cost.html">キャッシュと費用</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
+        <li><a href="changelog.html">変更履歴</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>OpenAI の呼び出し回数</h1>
+    <p class="lead">OpenAI を何回使ったかを、成功と失敗に分けて見られます。</p>
+    <div class="page-toc">
+        <div class="page-toc-title">このページの内容</div>
+        <ol>
+            <li><a href="#s1">開き方</a></li>
+            <li><a href="#s2">表の見方</a></li>
+            <li><a href="#s3">直近30日間の推移</a></li>
+            <li><a href="#s4">気をつけて見るところ</a></li>
+        </ol>
+    </div>
+
+<h2 id="s1">開き方</h2>
+
+<p>「AIのAPI設定」タブのいちばん下にある「OpenAI の呼び出し回数」を押すと、表とグラフが開きます。もう一度押すと閉じます。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/09-stats-closed.png" alt="初めは閉じています" class="lightbox-trigger" loading="lazy">
+    <figcaption>初めは閉じています</figcaption>
+</figure>
+
+<h2 id="s2">表の見方</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/09-stats-table.png" alt="使った回数の表" class="lightbox-trigger" loading="lazy">
+    <figcaption>使った回数の表</figcaption>
+</figure>
+
+<table class="widefat">
+    <thead><tr><th>列</th><th>意味</th></tr></thead>
+    <tbody>
+        <tr><td>GPT（関連記事の選定）</td><td>GPT に関連記事を選ばせた回数です。「意味の近さで選ぶ」では増えません</td></tr>
+        <tr><td>Embedding（ベクトルの作成）</td><td>記事のベクトルを作った回数です。最大 20 記事分を 1 回にまとめるので、記事の数より少なくなります</td></tr>
+        <tr><td>成功</td><td>うまくいった回数</td></tr>
+        <tr><td>失敗</td><td>エラーになった回数</td></tr>
+    </tbody>
+</table>
+
+<p>行は、直近24時間・直近1週間・直近1ヶ月・直近1年の 4 つです。</p>
+
+<h2 id="s3">直近30日間の推移</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/09-stats-graph.png" alt="1 日ごとの回数。実線が GPT、破線が Embedding です" class="lightbox-trigger" loading="lazy">
+    <figcaption>1 日ごとの回数。実線が GPT、破線が Embedding です</figcaption>
+</figure>
+
+<p>今日までの 30 日間を、1 日ごとに表します。上の名前を押すと、その線を消したり出したりできます。</p>
+
+<h2 id="s4">気をつけて見るところ</h2>
+
+<ul>
+    <li><strong>失敗が続いている</strong> … APIキーの期限や残高を確かめます（<a href="api-test.html">接続を確認する</a>）。</li>
+    <li><strong>GPT の成功が急に増えた</strong> … GPT を使う選び方にしていて、キャッシュの期限が短いと増えます。<a href="cache-lifetime.html">キャッシュ有効期限</a>を長くすると減ります。</li>
+</ul>
+
+<div class="callout callout-note">
+    <div class="callout-title">数えないもの</div>
+    <p>モデルの一覧の取得と、「接続を確認」は数えません。正確な料金は、OpenAI の利用状況の画面で見てください。</p>
+</div>
+
+    <nav class="page-nav">
+        <a href="api-test.html" class="prev">接続を確認する</a>
+        <a href="common-settings.html" class="next">共通設定（画面の全体）</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

@@ -1,140 +1,38 @@
-jQuery(document).ready(function ($) {
-
-    // APIキーテストボタンの処理
-    $('button[name="test_api"]').on('click', function (e) {
-        var $button = $(this);
-        var originalText = $button.text();
-        var apiKey = $('#api_key_main').val().trim();
-
-        if (!apiKey) {
-            alert('APIキーを入力してください。');
-            e.preventDefault();
-            return false;
-        }
-
-        $button.text('テスト中...').prop('disabled', true);
-
-        setTimeout(function () {
-            $button.text(originalText).prop('disabled', false);
-        }, 3000);
-    });
-
-    // AI設定の表示/非表示制御
-    $('input[name="ai_enabled"]').on('change', function () {
-        var isEnabled = $(this).is(':checked');
-        var $modelRow = $('select[name="model"]').closest('tr');
-        var $thresholdRow = $('input[name="ai_threshold"]').closest('tr');
-
-        if (isEnabled) {
-            $modelRow.show();
-            $thresholdRow.show();
-        } else {
-            $modelRow.hide();
-            $thresholdRow.hide();
-        }
-    });
-
-    $('input[name="ai_enabled"]').trigger('change');
-
-
-
-    // 投稿タイプ選択ボタン
-    $('#select-all-post-types').on('click', function () {
-        $('input[name="metabox_post_types[]"]').prop('checked', true);
-    });
-
-    $('#deselect-all-post-types').on('click', function () {
-        $('input[name="metabox_post_types[]"]').prop('checked', false);
-    });
-
-    $('#select-default-post-types').on('click', function () {
-        $('input[name="metabox_post_types[]"]').prop('checked', false);
-        $('#metabox_post_type_post, #metabox_post_type_page').prop('checked', true);
-    });
-
-    // 対象投稿タイプ選択ボタン (管理画面)
-    $('#select-all-target-types').on('click', function () {
-        $('input[name="target_post_types[]"]').prop('checked', true);
-    });
-
-    $('#deselect-all-target-types').on('click', function () {
-        $('input[name="target_post_types[]"]').prop('checked', false);
-    });
-
-    $('#select-default-target-types').on('click', function () {
-        $('input[name="target_post_types[]"]').prop('checked', false);
-        $('#target_post_type_post, #target_post_type_page').prop('checked', true);
-    });
-
-    // 対象投稿タイプ選択ボタン (メタボックス)
-    $('#metabox-select-all-target-types').on('click', function () {
-        $('input[name="kashiwazaki_seo_related_posts_target_post_types[]"]').prop('checked', true);
-    });
-
-    $('#metabox-deselect-all-target-types').on('click', function () {
-        $('input[name="kashiwazaki_seo_related_posts_target_post_types[]"]').prop('checked', false);
-    });
-
-    $('#metabox-select-default-target-types').on('click', function () {
-        $('input[name="kashiwazaki_seo_related_posts_target_post_types[]"]').prop('checked', false);
-        $('#metabox_target_post_type_post, #metabox_target_post_type_page').prop('checked', true);
-    });
-
-    // モデル復活確認
-    $('.restore-model-form').on('submit', function () {
-        var modelName = $(this).find('input[name="restore_model"]').val();
-        return confirm('モデル「' + modelName + '」を復活させますか？');
-    });
-
-    // 通知の自動非表示
-    $('.notice').on('click', '.notice-dismiss', function () {
-        $(this).closest('.notice').fadeOut();
-    });
-
-    // フォーム送信時のローディング表示（プラグイン設定画面のみ）
-    // 投稿編集画面では WordPress 本体のフォーム（公開・下書き保存）に干渉させない
-    var isSettingsPage = typeof kashiwazaki_related_posts_ajax !== 'undefined' && kashiwazaki_related_posts_ajax.is_settings_page;
-    if (isSettingsPage) {
-        $('form').on('submit', function (e) {
-            if (e.isDefaultPrevented()) {
-                return;
-            }
-
-            var $submitButton = $(this).find('input[type="submit"], button[type="submit"]');
-            var originalValue = $submitButton.val() || $submitButton.text();
-
-            if ($submitButton.attr('name') === 'test_api') {
-                return true; // APIテストボタンは別処理
-            }
-
-            // 送信データの組み立て後に無効化する（submit 中に disabled にすると押したボタンの name/value が送信されない）
-            setTimeout(function () {
-                $submitButton.val('保存中...').text('保存中...').prop('disabled', true);
-            }, 0);
-
-            setTimeout(function () {
-                $submitButton.val(originalValue).text(originalValue).prop('disabled', false);
-            }, 2000);
+jQuery(function ($) {
+    // 投稿タイプ・カテゴリの「すべて選ぶ・すべて外す・元に戻す」
+    $('.ksrp-checks').on('click', '[data-ksrp-set]', function () {
+        var mode = $(this).data('ksrp-set');
+        $(this).closest('.ksrp-checks').find('input[type="checkbox"]').each(function () {
+            this.checked = mode === 'reset' ? this.defaultChecked : mode === 'all';
         });
-    }
-
-    // 設定セクションの折りたたみ（将来の拡張用）
-    $('.settings-section').each(function () {
-        var $section = $(this);
-        var $title = $section.find('h2');
-
-        if ($title.length) {
-            $title.css('cursor', 'pointer').on('click', function () {
-                var $content = $section.find('.form-table');
-                $content.slideToggle();
-
-                if ($content.is(':visible')) {
-                    $title.removeClass('collapsed');
-                } else {
-                    $title.addClass('collapsed');
-                }
-            });
-        }
     });
 
+    // 一度に見せる枚数は、スライダーを選んだときだけ出す
+    $('.ksrp-shapes').on('change', 'input', function () {
+        $('.ksrp-slider-row').prop('hidden', this.value !== 'slider');
+    });
+
+    // 投稿タイプ専用の設定を使うときだけ、欄を出す
+    $('input[name="use_custom_settings"]').on('change', function () {
+        $('#custom_settings_section').prop('hidden', this.value !== '1');
+        $('#common_settings_info').prop('hidden', this.value === '1');
+    });
+
+    // 送信中の表示。投稿の編集画面では WordPress 本体のフォーム（公開・下書き保存）に干渉させない
+    if (typeof kashiwazaki_related_posts_ajax === 'undefined' || !kashiwazaki_related_posts_ajax.is_settings_page) {
+        return;
+    }
+    $('form').on('submit', function (event) {
+        if (event.isDefaultPrevented()) {
+            return;
+        }
+        var $buttons = $(this).find('input[type="submit"], button[type="submit"]').add(this.id ? $('[form="' + this.id + '"]') : null);
+        // submit の最中に disabled にすると、押したボタンの値が送信されない
+        setTimeout(function () {
+            $buttons.prop('disabled', true);
+        }, 0);
+        setTimeout(function () {
+            $buttons.prop('disabled', false);
+        }, 5000);
+    });
 });

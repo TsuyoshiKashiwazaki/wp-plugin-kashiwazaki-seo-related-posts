@@ -10,6 +10,15 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
     // 直近の結果が本来の方法で作れなかったか（API 失敗・ベクトル未作成の記事あり）。true ならキャッシュしない
     private $last_result_degraded = false;
 
+    // キャッシュの保存先（投稿メタ）
+    const CACHE_RESULTS = '_kashiwazaki_seo_related_posts_cached_results';
+    const CACHE_TIMESTAMP = '_kashiwazaki_seo_related_posts_cached_timestamp';
+    const CACHE_SIGNATURE = '_kashiwazaki_seo_related_posts_cached_signature';
+    const CACHE_MODEL = '_kashiwazaki_seo_related_posts_used_model';
+    const CACHE_VARIANTS = '_kashiwazaki_seo_related_posts_cached_variants';
+    // 1 記事に残す、自動挿入と違う条件のキャッシュの数
+    const MAX_VARIANTS = 5;
+
     // GPT の選定をバックグラウンドで行う単発の予約（WP-Cron）
     const GPT_HOOK = 'kashiwazaki_seo_related_posts_gpt_select';
     // 記事ごとに GPT を呼んでから次に呼ぶまで空ける時間の印（transient の接頭辞）
@@ -329,7 +338,8 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
 
         $found = $this->embeddings->find_similar_posts($post_id, $options, $want);
         if (is_wp_error($found)) {
-            $this->last_result_degraded = true;
+            // 待てばベクトルができる記事だけを暫定とする
+            $this->last_result_degraded = !$this->embeddings->cannot_embed($post_id);
             return $this->get_related_posts_by_similarity($post_id, $options);
         }
         if ($found['missing'] > 0) {
@@ -484,14 +494,106 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
 
         $result = $this->get_related_posts($post_id, $options);
         if (!empty($result) && !$this->last_result_degraded) {
-            $this->store_cache($post_id, $result);
+            $this->store_cache($post_id, $result, $options);
         }
     }
 
     /**
-     * 関連記事の結果をキャッシュ（投稿メタ）に保存する。ショートコード・バックグラウンドの予約処理で共通
+     * 本文への自動挿入で使う選び方の条件
      */
-    public function store_cache($post_id, $related_posts) {
+    public function get_auto_options($post_id) {
+        $settings = kashiwazaki_seo_related_posts_get_post_settings($post_id);
+        return array(
+            'max_posts' => $settings['max_posts'],
+            'use_ai' => $this->is_ai_enabled(),
+            'post_types' => $settings['target_post_types'],
+            'filter_categories' => $settings['filter_categories'],
+            'search_methods' => $settings['search_methods'],
+            'exclude_ids' => array(),
+            'min_score' => 25,
+        );
+    }
+
+    /**
+     * 選び方の条件（件数・投稿タイプ・カテゴリ・除外など）を 1 つの文字列にする。
+     * 条件が違う結果を取り違えないよう、キャッシュに添えて保存する
+     */
+    private function get_signature($options) {
+        $use_ai = !empty($options['use_ai']) && $this->is_ai_enabled();
+        return md5(wp_json_encode(array($use_ai, $this->normalize_job_options($options))));
+    }
+
+    /**
+     * 条件が、その記事の自動挿入と同じか
+     */
+    public function is_auto_options($post_id, $options) {
+        return $this->get_signature($options) === $this->get_signature($this->get_auto_options($post_id));
+    }
+
+    /**
+     * 関連記事を取得する。同じ条件で作ったキャッシュが有効ならそれを返し、なければ選んで保存する
+     */
+    public function get_related_posts_cached($post_id, $options) {
+        $cached = $this->read_cache($post_id, $options);
+        if ($cached !== null) {
+            return $cached;
+        }
+        $result = $this->get_related_posts($post_id, $options);
+        // API の失敗・ベクトル未作成・GPT の選定待ちで暫定の結果になったときは保存しない（次の表示で作り直す）
+        if (!empty($result) && !$this->last_result_degraded) {
+            $this->store_cache($post_id, $result, $options);
+        }
+        return $result;
+    }
+
+    /**
+     * 有効なキャッシュを読む。無い・期限切れ・見せられなくなった記事が混ざっているときは null
+     */
+    private function read_cache($post_id, $options) {
+        $signature = $this->get_signature($options);
+        $lifetime = max(1, absint(kashiwazaki_seo_related_posts_get_type_setting($post_id, 'cache_lifetime', 24))) * HOUR_IN_SECONDS;
+
+        $items = null;
+        if ($this->is_auto_options($post_id, $options)) {
+            $stored_signature = get_post_meta($post_id, self::CACHE_SIGNATURE, true);
+            // 以前の版で作ったキャッシュには条件の記録がない。自動挿入の条件で作ったものとして期限まで使う
+            if ($stored_signature === '' || $stored_signature === $signature) {
+                $items = get_post_meta($post_id, self::CACHE_RESULTS, true);
+                $created = (int) get_post_meta($post_id, self::CACHE_TIMESTAMP, true);
+            }
+        } else {
+            $variants = get_post_meta($post_id, self::CACHE_VARIANTS, true);
+            if (is_array($variants) && isset($variants[$signature]['items'], $variants[$signature]['created'])) {
+                $items = $variants[$signature]['items'];
+                $created = (int) $variants[$signature]['created'];
+            }
+        }
+        if (!is_array($items) || empty($items) || !$created || time() - $created >= $lifetime) {
+            return null;
+        }
+
+        $related_posts = array();
+        foreach ($items as $item) {
+            $id = isset($item['post_id']) ? $item['post_id'] : (isset($item['id']) ? $item['id'] : 0);
+            $post = $id ? get_post($id) : null;
+            if (!kashiwazaki_seo_related_posts_is_listable($post)) {
+                return null;
+            }
+            $related_posts[] = array(
+                'post_id' => $post->ID,
+                'score' => isset($item['score']) ? $item['score'] : 0,
+                'post' => $post,
+                'method' => isset($item['method']) ? $item['method'] : 'cached'
+            );
+        }
+        return $related_posts;
+    }
+
+    /**
+     * 関連記事の結果をキャッシュ（投稿メタ）に保存する。
+     * 自動挿入と同じ条件の結果は記事に 1 つ、それ以外（パラメーター付きのショートコード・ウィジェット）は条件ごとに分けて残す
+     */
+    public function store_cache($post_id, $related_posts, $options) {
         $cache_data = array();
         foreach ($related_posts as $related_post) {
             $post_obj = isset($related_post['post']) ? $related_post['post'] : get_post($related_post['post_id']);
@@ -500,7 +602,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
                     'post_id' => $related_post['post_id'],
                     'title' => $post_obj->post_title,
                     'post_type' => $post_obj->post_type,
-                    'date' => date('Y-m-d', strtotime($post_obj->post_date)),
+                    'date' => mysql2date('Y-m-d', $post_obj->post_date),
                     'score' => isset($related_post['score']) ? $related_post['score'] : 0,
                     'method' => isset($related_post['method']) ? $related_post['method'] : 'similarity',
                     'reason' => isset($related_post['reason']) ? $related_post['reason'] : ''
@@ -510,9 +612,52 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
         if (empty($cache_data)) {
             return;
         }
-        update_post_meta($post_id, '_kashiwazaki_seo_related_posts_cached_results', $cache_data);
-        update_post_meta($post_id, '_kashiwazaki_seo_related_posts_cached_timestamp', time());
-        update_post_meta($post_id, '_kashiwazaki_seo_related_posts_used_model', $this->get_used_model_label());
+
+        $signature = $this->get_signature($options);
+        if ($this->is_auto_options($post_id, $options)) {
+            $label = !empty($options['use_ai']) ? $this->get_used_model_label() : '文字の一致（AI なし）';
+            update_post_meta($post_id, self::CACHE_RESULTS, wp_slash($cache_data));
+            update_post_meta($post_id, self::CACHE_TIMESTAMP, time());
+            update_post_meta($post_id, self::CACHE_SIGNATURE, $signature);
+            update_post_meta($post_id, self::CACHE_MODEL, $label);
+            return;
+        }
+
+        $variants = get_post_meta($post_id, self::CACHE_VARIANTS, true);
+        $variants = is_array($variants) ? $variants : array();
+        unset($variants[$signature]);
+        $variants[$signature] = array('created' => time(), 'items' => $cache_data);
+        // 古い条件のものがたまり続けないよう、新しい方から決めた数だけ残す
+        update_post_meta($post_id, self::CACHE_VARIANTS, wp_slash(array_slice($variants, -self::MAX_VARIANTS, null, true)));
+    }
+
+    /**
+     * 記事のキャッシュを消す
+     */
+    public static function clear_cache($post_id) {
+        foreach (self::cache_keys() as $key) {
+            delete_post_meta($post_id, $key);
+        }
+    }
+
+    /**
+     * 全記事のキャッシュを消し、消した記事の数を返す
+     */
+    public static function clear_all_caches() {
+        global $wpdb;
+        $keys = self::cache_keys();
+        $count = (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta} WHERE meta_key IN (" . implode(',', array_fill(0, count($keys), '%s')) . ")",
+            $keys
+        ));
+        foreach ($keys as $key) {
+            delete_post_meta_by_key($key);
+        }
+        return $count;
+    }
+
+    public static function cache_keys() {
+        return array(self::CACHE_RESULTS, self::CACHE_TIMESTAMP, self::CACHE_SIGNATURE, self::CACHE_MODEL, self::CACHE_VARIANTS);
     }
 
     /**
@@ -588,6 +733,11 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
                 break;
         }
 
+        // 除外の指定は、候補の集め方に関係なく効かせる
+        if (!empty($options['exclude_ids'])) {
+            $candidates = array_values(array_diff($candidates, array_map('intval', (array) $options['exclude_ids'])));
+        }
+
         // カテゴリフィルタが指定されている場合、許可カテゴリに属する候補のみに絞る
         // （全ての検索方式に一律適用する）
         if (!empty($options['filter_categories'])) {
@@ -632,6 +782,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
                 $args = array(
                     'post_type' => $options['post_types'],
                     'post_status' => 'publish',
+                    'has_password' => false,
                     'posts_per_page' => $limit,
                     'post__not_in' => array($post_id),
                     'tax_query' => array(
@@ -665,6 +816,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
                 $args = array(
                     'post_type' => $options['post_types'],
                     'post_status' => 'publish',
+                    'has_password' => false,
                     'posts_per_page' => $limit - count($candidate_ids),
                     'post__not_in' => array_merge(array($post_id), $candidate_ids),
                     'tax_query' => array(
@@ -693,6 +845,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
                 $args = array(
                     'post_type' => $options['post_types'],
                     'post_status' => 'publish',
+                    'has_password' => false,
                     'posts_per_page' => $limit - count($candidate_ids),
                     'post__not_in' => array_merge(array($post_id), $candidate_ids),
                     'tax_query' => array(
@@ -718,6 +871,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
             $args = array(
                 'post_type' => $options['post_types'],
                 'post_status' => 'publish',
+                'has_password' => false,
                 'posts_per_page' => $limit - count($candidate_ids),
                 'post__not_in' => array_merge(array($post_id), $candidate_ids),
                 'orderby' => 'date',
@@ -744,6 +898,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
         $args = array(
             'post_type' => $options['post_types'],
             'post_status' => 'publish',
+            'has_password' => false,
             'posts_per_page' => $limit,
             'post__not_in' => array($post_id),
             'category__in' => $categories,
@@ -778,6 +933,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
         $args = array(
             'post_type' => $options['post_types'],
             'post_status' => 'publish',
+            'has_password' => false,
             'posts_per_page' => $limit,
             'post__not_in' => array($post_id),
             'tag__in' => $tags,
@@ -803,6 +959,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
         $args = array(
             'post_type' => $options['post_types'],
             'post_status' => 'publish',
+            'has_password' => false,
             'posts_per_page' => $limit * 2,
             'post__not_in' => array($post_id),
             'orderby' => 'date',
@@ -845,6 +1002,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
         $args = array(
             'post_type' => $options['post_types'],
             'post_status' => 'publish',
+            'has_password' => false,
             'posts_per_page' => $limit,
             'post__not_in' => array($post_id),
             's' => $search_terms,
@@ -874,6 +1032,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
         $args = array(
             'post_type' => $options['post_types'],
             'post_status' => 'publish',
+            'has_password' => false,
             'posts_per_page' => $limit,
             'post__not_in' => array($post_id),
             's' => implode(' ', array_slice($excerpt_words, 0, 5)),
@@ -924,6 +1083,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
             $args = array(
                 'post_type' => $options['post_types'],
                 'post_status' => 'publish',
+                'has_password' => false,
                 'posts_per_page' => $remaining_limit,
                 'post__not_in' => array_merge(array($post_id), $category_candidates, $tag_candidates, $path_candidates),
                 'orderby' => 'date',
@@ -958,6 +1118,7 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
             'title' => $post->post_title,
             'excerpt' => $excerpt,
             'categories' => $categories,
+            'tags' => wp_get_post_tags($post->ID, array('fields' => 'names')),
             'post_type' => $post->post_type,
             'path_segments' => $path_segments,
             'content_length' => strlen(strip_tags($post->post_content)),
@@ -967,70 +1128,6 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
 
     private function is_ai_enabled() {
         return kashiwazaki_seo_related_posts_get_api_key() !== '';
-    }
-
-    public function render_related_posts($post_id, $options = array()) {
-        $related_posts = $this->get_related_posts($post_id, $options);
-
-        if (empty($related_posts)) {
-            return '';
-        }
-
-        $template = get_option('kashiwazaki_seo_related_posts_template', 'default');
-        $show_excerpt = get_option('kashiwazaki_seo_related_posts_show_excerpt', true);
-        $show_thumbnail = get_option('kashiwazaki_seo_related_posts_show_thumbnail', true);
-        $show_date = get_option('kashiwazaki_seo_related_posts_show_date', false);
-
-        $plugin_options = get_option('kashiwazaki_seo_related_posts_options', array());
-        $heading_text = isset($plugin_options['heading_text']) ? $plugin_options['heading_text'] : '関連記事';
-        $heading_tag = isset($plugin_options['heading_tag']) ? $plugin_options['heading_tag'] : 'h2';
-
-        $output = '<div class="kashiwazaki-related-posts">';
-        $heading_tag = kashiwazaki_seo_related_posts_sanitize_heading_tag($heading_tag);
-        $output .= '<' . $heading_tag . ' class="kashiwazaki-related-posts-title">' . esc_html($heading_text) . '</' . $heading_tag . '>';
-        $output .= '<div class="kashiwazaki-related-posts-list">';
-
-        foreach ($related_posts as $related_post) {
-            $post = $related_post['post'];
-            $score = isset($related_post['score']) ? $related_post['score'] : 0;
-            $method = isset($related_post['method']) ? $related_post['method'] : 'similarity';
-
-            $output .= '<div class="kashiwazaki-related-post-item" data-score="' . esc_attr($score) . '" data-method="' . esc_attr($method) . '">';
-
-            if ($show_thumbnail && has_post_thumbnail($post->ID)) {
-                $output .= '<div class="kashiwazaki-related-post-thumbnail">';
-                $output .= '<a href="' . esc_url(get_permalink($post->ID)) . '">';
-                $output .= get_the_post_thumbnail($post->ID, 'thumbnail');
-                $output .= '</a>';
-                $output .= '</div>';
-            }
-
-            $output .= '<div class="kashiwazaki-related-post-content">';
-            $output .= '<h4 class="kashiwazaki-related-post-title">';
-            $output .= '<a href="' . esc_url(get_permalink($post->ID)) . '">' . esc_html($post->post_title) . '</a>';
-            $output .= '</h4>';
-
-            if ($show_date) {
-                $output .= '<div class="kashiwazaki-related-post-date">';
-                $output .= esc_html(get_the_date('Y年m月d日', $post->ID));
-                $output .= '</div>';
-            }
-
-            if ($show_excerpt) {
-                $excerpt = !empty($post->post_excerpt) ? wp_trim_words($post->post_excerpt, 30) : wp_trim_words(strip_tags($post->post_content), 30);
-                $output .= '<div class="kashiwazaki-related-post-excerpt">';
-                $output .= esc_html($excerpt);
-                $output .= '</div>';
-            }
-
-            $output .= '</div>';
-            $output .= '</div>';
-        }
-
-        $output .= '</div>';
-        $output .= '</div>';
-
-        return $output;
     }
 
     /**
@@ -1043,12 +1140,16 @@ class KashiwazakiSEORelatedPosts_RelatedPosts {
 
         // 除外IDリストに現在の記事も追加し、重複を排除
         $exclude_ids[] = $current_post_id;
+        if (!empty($options['exclude_ids'])) {
+            $exclude_ids = array_merge($exclude_ids, array_map('intval', (array) $options['exclude_ids']));
+        }
         $exclude_ids = array_unique($exclude_ids);
 
 
         $args = array(
             'post_type' => $options['post_types'],
             'post_status' => 'publish',
+            'has_password' => false,
             'posts_per_page' => $needed_count * 2, // 余裕を持って多めに取得
             'post__not_in' => $exclude_ids,
             'orderby' => 'rand', // ランダム順

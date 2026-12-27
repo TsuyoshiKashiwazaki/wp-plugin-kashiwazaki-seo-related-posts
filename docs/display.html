@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>表示形式とカラーテーマ - Kashiwazaki SEO Related Posts マニュアル</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <title>表示形式 - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="関連記事の並べ方を、リスト・グリッド・スライダーから選びます。">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
@@ -12,113 +13,188 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Related Posts</h2>
-        <span class="version">v1.0.4</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li class="section-label">はじめに</li>
         <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
         <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
         <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
-        <li class="section-label">設定画面</li>
-        <li><a href="api-settings.html">AIのAPI設定</a></li>
-        <li><a href="common-settings.html">共通設定</a></li>
-        <li><a href="post-type-settings.html">投稿タイプ別設定</a></li>
-        <li><a href="post-settings.html">記事ごとの設定</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li class="active"><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
         <li class="section-label">使いこなす</li>
-        <li><a href="priority.html">設定の優先順位と反映</a></li>
-        <li class="active"><a href="display.html">表示形式とカラーテーマ</a></li>
-        <li><a href="shortcode.html">ショートコード・ウィジェット</a></li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
         <li><a href="cache-cost.html">キャッシュと費用</a></li>
-        <li class="section-label">困ったとき</li>
-        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
         <li><a href="faq.html">よくある質問</a></li>
-        <li><a href="reference.html">技術仕様・セキュリティ</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
         <li><a href="changelog.html">変更履歴</a></li>
     </ul>
 </nav>
 
 <main class="content">
-    <h1>表示形式とカラーテーマ</h1>
-    <p class="lead">関連記事の見た目は「表示形式」「カラーテーマ」「見出し」「挿入位置」で決まります。共通設定・投稿タイプ別のカスタム設定・記事ごとの設定のどこでも変えられます。</p>
+    <h1>表示形式</h1>
+    <p class="lead">関連記事の並べ方を、リスト・グリッド・スライダーから選びます。</p>
     <div class="page-toc">
         <div class="page-toc-title">このページの内容</div>
         <ol>
-            <li><a href="#s1">表示形式</a></li>
-            <li><a href="#s2">カラーテーマ</a></li>
-            <li><a href="#s3">見出し</a></li>
-            <li><a href="#s4">挿入位置</a></li>
+            <li><a href="#s1">リスト</a></li>
+            <li><a href="#s2">グリッド</a></li>
+            <li><a href="#s3">スライダー</a></li>
+            <li><a href="#s4">変え方</a></li>
+            <li><a href="#s5">画像について</a></li>
         </ol>
     </div>
 
-
-<h2 id="s1">表示形式</h2>
-
-<h3>リスト</h3>
-<p>記事のタイトルを縦に 1 列で並べます。場所を取らず、文字で読ませたいときに向いています。</p>
-<figure class="screenshot">
-    <img src="images/screenshots/front-list.png" alt="リスト表示" class="lightbox-trigger">
-    <figcaption>リスト</figcaption>
+<figure class="infographic">
+    <img src="images/infographics/ig-08-display-types.png" alt="3 つの表示形式の違い" class="lightbox-trigger">
+    <figcaption>3 つの表示形式の違い</figcaption>
 </figure>
 
-<h3>グリッド</h3>
-<p>アイキャッチ画像付きのカードを格子状に並べます。画像で目を引きたいときに向いています。</p>
 <figure class="screenshot">
-    <img src="images/screenshots/front-grid.png" alt="グリッド表示" class="lightbox-trigger">
-    <figcaption>グリッド</figcaption>
+    <img src="images/screenshots/10-disp.png" alt="「共通設定」タブの「表示形式」" class="lightbox-trigger" loading="lazy">
+    <figcaption>「共通設定」タブの「表示形式」</figcaption>
 </figure>
 
-<h3>スライダー</h3>
-<p>カードを横に並べ、左右のボタンやスワイプで送ります。一度に見せる数は「スライダー表示数」（デスクトップ・タブレット・モバイル別）で決めます。</p>
+<h2 id="s1">リスト</h2>
+
 <figure class="screenshot">
-    <img src="images/screenshots/front-slider.png" alt="スライダー表示" class="lightbox-trigger">
-    <figcaption>スライダー</figcaption>
+    <img src="images/screenshots/21-list-pc.png" alt="リスト（パソコン）" class="lightbox-trigger" loading="lazy">
+    <figcaption>リスト（パソコン）</figcaption>
 </figure>
 
-<h2 id="s2">カラーテーマ</h2>
+<figure class="screenshot">
+    <img src="images/screenshots/21-list-sp.png" alt="リスト（スマートフォン）" class="lightbox-trigger" loading="lazy">
+    <figcaption>リスト（スマートフォン）</figcaption>
+</figure>
 
-<p>見出しの下線やボタンなどの色です。6 色から選びます。</p>
+<ul>
+    <li>記事名だけを縦に並べます。</li>
+    <li>画像の無い記事が多いサイトや、場所を取りたくないときに向いています。</li>
+</ul>
 
-<div class="theme-grid">
-    <figure><img src="images/screenshots/theme-blue.png" alt="ブルー" class="lightbox-trigger"><figcaption>ブルー（初期値）</figcaption></figure>
-    <figure><img src="images/screenshots/theme-orange.png" alt="オレンジ" class="lightbox-trigger"><figcaption>オレンジ</figcaption></figure>
-    <figure><img src="images/screenshots/theme-green.png" alt="グリーン" class="lightbox-trigger"><figcaption>グリーン</figcaption></figure>
-    <figure><img src="images/screenshots/theme-purple.png" alt="パープル" class="lightbox-trigger"><figcaption>パープル</figcaption></figure>
-    <figure><img src="images/screenshots/theme-red.png" alt="レッド" class="lightbox-trigger"><figcaption>レッド</figcaption></figure>
-    <figure><img src="images/screenshots/theme-white.png" alt="ホワイト" class="lightbox-trigger"><figcaption>ホワイト</figcaption></figure>
+<h2 id="s2">グリッド</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/21-grid-pc.png" alt="グリッド（パソコン）" class="lightbox-trigger" loading="lazy">
+    <figcaption>グリッド（パソコン）</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/21-grid-sp.png" alt="グリッド（スマートフォン）" class="lightbox-trigger" loading="lazy">
+    <figcaption>グリッド（スマートフォン）</figcaption>
+</figure>
+
+<ul>
+    <li>画像・記事名・抜粋を、格子の形に並べます。</li>
+    <li>何列になるかは、記事の欄の幅で自動で決まります。スマートフォンでは 1 列です。</li>
+    <li>件数が多いと、スマートフォンでは縦に長くなります。</li>
+</ul>
+
+<h2 id="s3">スライダー</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/21-slider-pc.png" alt="スライダー（パソコン）" class="lightbox-trigger" loading="lazy">
+    <figcaption>スライダー（パソコン）</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/21-slider-next.png" alt="右の矢印を 2 回押したところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>右の矢印を 2 回押したところ</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/21-slider-sp.png" alt="スライダー（スマートフォン）" class="lightbox-trigger" loading="lazy">
+    <figcaption>スライダー（スマートフォン）</figcaption>
+</figure>
+
+<ul>
+    <li>画像・記事名・抜粋を横に送って見せます。</li>
+    <li>場所を取らずに、多くの記事を出せます。</li>
+    <li>一度に見せる枚数は<a href="slider.html">スライダーの枚数</a>で決めます。</li>
+</ul>
+
+<h2 id="s4">変え方</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>「共通設定」タブの「表示形式」で、使う形を選びます。</p></div>
 </div>
 
-<h2 id="s3">見出し</h2>
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>下の「共通設定を保存」を押します。</p></div>
+</div>
 
-<table>
-    <thead><tr><th style="width:28%;">項目</th><th>説明</th></tr></thead>
-    <tbody>
-        <tr><td>見出しの文字</td><td>関連記事欄の上に出す文字です（初期値「関連記事」）。お知らせなら「関連ニュース」のように、投稿タイプごとに変えられます。</td></tr>
-        <tr><td>見出しタグ</td><td>H2・H3・H4・DIV から選びます。本文の見出しの階層に合わせると、文書の構造が整います。DIV にすると見出しとして扱われません。</td></tr>
-    </tbody>
-</table>
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p>記事を開いて、見た目を確かめます。</p></div>
+</div>
 
-<h2 id="s4">挿入位置</h2>
+<figure class="screenshot">
+    <img src="images/screenshots/10-disp-slider.png" alt="スライダーを選んだところ。下に「一度に見せる枚数」が出ます" class="lightbox-trigger" loading="lazy">
+    <figcaption>スライダーを選んだところ。下に「一度に見せる枚数」が出ます</figcaption>
+</figure>
 
-<table>
-    <thead><tr><th style="width:28%;">位置</th><th>説明</th></tr></thead>
-    <tbody>
-        <tr><td>記事の後（初期値）</td><td>本文の最後に入れます。読み終えた人に次の記事を案内します。</td></tr>
-        <tr><td>記事の前</td><td>本文の前に入れます。</td></tr>
-        <tr><td>最初の段落の後</td><td>本文の最初の段落の直後に入れます。</td></tr>
-    </tbody>
-</table>
+<figure class="screenshot">
+    <img src="images/screenshots/10-disp-tip.png" alt="「?」を開いたところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>「?」を開いたところ</figcaption>
+</figure>
 
-<p>本文以外の場所（サイドバーやテンプレートの好きな位置）に出したいときは、<a href="shortcode.html">ショートコード・ウィジェット</a>を使います。</p>
+<h2 id="s5">画像について</h2>
+
+<p>グリッドとスライダーの画像は、記事の「アイキャッチ画像」です。設定していない記事は、画像なしで記事名と抜粋だけが出ます。</p>
+
+<div class="callout callout-tip">
+    <div class="callout-title">迷ったときは</div>
+    <p>アイキャッチ画像をそろえているサイトはグリッド、画像の少ないサイトはリスト、件数を多く出したいサイトはスライダーから試してください。</p>
+</div>
 
     <nav class="page-nav">
-        <a href="priority.html" class="prev">&laquo; 設定の優先順位と反映</a>
-        <a href="shortcode.html" class="next">ショートコード・ウィジェット &raquo;</a>
+        <a href="cache-lifetime.html" class="prev">キャッシュ有効期限</a>
+        <a href="color-theme.html" class="next">色</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.4</p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
     </footer>
 </main>
 

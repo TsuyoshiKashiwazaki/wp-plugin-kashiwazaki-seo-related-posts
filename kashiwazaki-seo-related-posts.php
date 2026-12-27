@@ -3,14 +3,14 @@
 Plugin Name: Kashiwazaki SEO Related Posts
 Plugin URI: https://www.tsuyoshikashiwazaki.jp
 Description: AI分析・3階層設定・API統計・一括操作で大規模サイトの関連記事を効率管理。OpenAI Embeddings（意味の近さ）・GPT対応、投稿タイプ別キャッシュ管理、詳細な個別記事設定が可能なエンタープライズ級SEOプラグイン
-Version: 1.0.4
+Version: 1.0.5
 Author: 柏崎剛 (Tsuyoshi Kashiwazaki)
 Author URI: https://www.tsuyoshikashiwazaki.jp/profile/
 */
 
 if (!defined('ABSPATH')) exit;
 
-define('KASHIWAZAKI_SEO_RELATED_POSTS_VERSION', '1.0.4');
+define('KASHIWAZAKI_SEO_RELATED_POSTS_VERSION', '1.0.5');
 define('KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -41,6 +41,103 @@ function kashiwazaki_seo_related_posts_get_type_setting($post_id, $key, $default
         }
     }
     return isset($options[$key]) && $options[$key] !== '' ? $options[$key] : $default;
+}
+
+/**
+ * 設定の初期値（共通設定に保存がないときに使う）
+ */
+function kashiwazaki_seo_related_posts_base_settings() {
+    return array(
+        'max_posts' => 5,
+        'display_method' => 'list',
+        'insert_position' => 'after_content',
+        'target_post_types' => array('post'),
+        'filter_categories' => array(),
+        'color_theme' => 'blue',
+        'heading_text' => '関連記事',
+        'heading_tag' => 'h2',
+        'search_methods' => array('tags', 'categories', 'directory', 'title', 'excerpt'),
+    );
+}
+
+/**
+ * 記事ごとの設定がないときに使う値（投稿タイプ別のカスタム設定 > 共通設定 > 初期値）
+ */
+function kashiwazaki_seo_related_posts_get_type_defaults($post_type) {
+    $options = get_option('kashiwazaki_seo_related_posts_options', array());
+    $options = is_array($options) ? $options : array();
+    $pt_key = 'post_type_settings_' . $post_type;
+    $pt_settings = isset($options[$pt_key]) && is_array($options[$pt_key]) && !empty($options[$pt_key]['use_custom_settings']) ? $options[$pt_key] : array();
+
+    $settings = array();
+    foreach (kashiwazaki_seo_related_posts_base_settings() as $key => $value) {
+        foreach (array($options, $pt_settings) as $level) {
+            if (!isset($level[$key]) || is_array($value) !== is_array($level[$key])) {
+                continue;
+            }
+            // 投稿タイプが 1 つも選ばれていない段階は、候補が 0 件になるため使わない
+            if (($key === 'target_post_types' || $key === 'search_methods') && empty($level[$key])) {
+                continue;
+            }
+            $value = $level[$key];
+        }
+        $settings[$key] = $value;
+    }
+    $settings['max_posts'] = max(1, min(20, absint($settings['max_posts'])));
+    return $settings;
+}
+
+/**
+ * 記事に実際に使う設定（記事ごとの設定 > 投稿タイプ別のカスタム設定 > 共通設定）
+ */
+function kashiwazaki_seo_related_posts_get_post_settings($post_id) {
+    $settings = kashiwazaki_seo_related_posts_get_type_defaults((string) get_post_type($post_id));
+    foreach (array_keys($settings) as $key) {
+        $value = get_post_meta($post_id, '_kashiwazaki_seo_related_posts_' . $key, true);
+        if ($key === 'filter_categories' && $value === 'all') {
+            $settings[$key] = array(); // この記事だけ「全カテゴリ」にした印
+        } elseif (!empty($value) && is_array($value) === is_array($settings[$key])) {
+            $settings[$key] = $value;
+        }
+    }
+    $settings['max_posts'] = max(1, min(20, absint($settings['max_posts'])));
+    return $settings;
+}
+
+/**
+ * 関連記事として見せてよい記事か（公開中で、パスワードが付いていない）
+ */
+function kashiwazaki_seo_related_posts_is_listable($post) {
+    return $post instanceof WP_Post && $post->post_status === 'publish' && $post->post_password === '';
+}
+
+/**
+ * 関連記事の一覧に出す抜粋
+ */
+function kashiwazaki_seo_related_posts_excerpt($post) {
+    $text = !empty($post->post_excerpt) ? $post->post_excerpt : $post->post_content;
+    return wp_trim_words(wp_strip_all_tags(strip_shortcodes($text)), 30);
+}
+
+/**
+ * 見出しの文字を、保存できる形にする。
+ * 絵文字などを保存できない文字コード（utf8mb3）のデータベースでは、数値の文字参照に変える。変えないと設定全体の保存に失敗する
+ */
+function kashiwazaki_seo_related_posts_sanitize_heading_text($text) {
+    global $wpdb;
+    $text = sanitize_text_field($text);
+    if (in_array($wpdb->get_col_charset($wpdb->options, 'option_value'), array('utf8', 'utf8mb3'), true)) {
+        $text = function_exists('mb_encode_numericentity') ? mb_encode_numericentity($text, array(0x10000, 0x10FFFF, 0, 0x1FFFFF), 'UTF-8') : wp_encode_emoji($text);
+    }
+    return $text;
+}
+
+/**
+ * CSS・JS の版。ファイルを差し替えたらブラウザに残った古いものを使わせない
+ */
+function kashiwazaki_seo_related_posts_asset_version($file) {
+    $path = KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_DIR . $file;
+    return KASHIWAZAKI_SEO_RELATED_POSTS_VERSION . (file_exists($path) ? '.' . filemtime($path) : '');
 }
 
 /**
@@ -242,8 +339,7 @@ class KashiwazakiSEORelatedPosts {
     }
 
     public function enqueue_scripts() {
-        $version = KASHIWAZAKI_SEO_RELATED_POSTS_VERSION;
-        wp_enqueue_style('kashiwazaki-seo-related-posts', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/css/style.css', array(), $version);
+        wp_enqueue_style('kashiwazaki-seo-related-posts', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/css/style.css', array(), kashiwazaki_seo_related_posts_asset_version('assets/css/style.css'));
 
         // カラーテーマのCSS変数を追加
         $plugin_options = get_option('kashiwazaki_seo_related_posts_options', array());
@@ -261,7 +357,8 @@ class KashiwazakiSEORelatedPosts {
         $current_theme = isset($theme_colors[$color_theme]) ? $theme_colors[$color_theme] : $theme_colors['blue'];
 
         $custom_css = "
-            .kashiwazaki-related-posts {
+            .kashiwazaki-related-posts,
+            .kashiwazaki-related-posts-widget {
                 --kashiwazaki-primary-color: {$current_theme['primary']};
                 --kashiwazaki-hover-color: {$current_theme['hover']};
             }
@@ -269,7 +366,7 @@ class KashiwazakiSEORelatedPosts {
 
         wp_add_inline_style('kashiwazaki-seo-related-posts', $custom_css);
 
-        wp_enqueue_script('kashiwazaki-seo-related-posts', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/js/script.js', array('jquery'), $version, true);
+        wp_enqueue_script('kashiwazaki-seo-related-posts', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/js/script.js', array('jquery'), kashiwazaki_seo_related_posts_asset_version('assets/js/script.js'), true);
 
         // スライダー設定をJavaScriptに渡す
         // 表示中の記事の投稿タイプにカスタム設定があればその値を使う
@@ -288,16 +385,8 @@ class KashiwazakiSEORelatedPosts {
 
         if (!$is_plugin_page && !$is_edit_page) return;
 
-        $version = KASHIWAZAKI_SEO_RELATED_POSTS_VERSION;
-        wp_enqueue_style('kashiwazaki-seo-related-posts-admin', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/css/admin.css', array(), $version);
-        // 設定項目の「?」ツールチップ
-        wp_add_inline_style('kashiwazaki-seo-related-posts-admin', '
-            .kashiwazaki-help{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;border-radius:50%;background:#787c82;color:#fff;font-size:11px;font-weight:600;line-height:1;cursor:help;position:relative;vertical-align:middle;font-style:normal}
-            .kashiwazaki-help:hover,.kashiwazaki-help:focus{background:#2271b1;outline:none}
-            .kashiwazaki-help:hover::after,.kashiwazaki-help:focus::after{content:attr(data-tip);position:absolute;left:-8px;top:calc(100% + 8px);width:max-content;max-width:340px;padding:8px 10px;background:#1d2327;color:#fff;font-size:12px;font-weight:400;line-height:1.7;text-align:left;white-space:pre-line;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:100000}
-            .kashiwazaki-help--right:hover::after,.kashiwazaki-help--right:focus::after{left:auto;right:-8px}
-        ');
-        wp_enqueue_script('kashiwazaki-seo-related-posts-admin', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/js/admin.js', array('jquery'), $version, true);
+        wp_enqueue_style('kashiwazaki-seo-related-posts-admin', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/css/admin.css', array(), kashiwazaki_seo_related_posts_asset_version('assets/css/admin.css'));
+        wp_enqueue_script('kashiwazaki-seo-related-posts-admin', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/js/admin.js', array('jquery'), kashiwazaki_seo_related_posts_asset_version('assets/js/admin.js'), true);
         if ($is_plugin_page) {
             // API 統計グラフ用（外部 CDN を使わず同梱版を読み込む。グラフの描画スクリプトより先に必要なので head で読む）
             wp_enqueue_script('kashiwazaki-seo-related-posts-chartjs', KASHIWAZAKI_SEO_RELATED_POSTS_PLUGIN_URL . 'assets/js/lib/chart.min.js', array(), '3.9.1', false);

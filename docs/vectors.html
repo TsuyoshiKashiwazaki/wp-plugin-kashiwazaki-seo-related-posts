@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ベクトルの作成 - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="ベクトルは、記事の内容を表す数字の並びです。">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Related Posts</h2>
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li class="section-label">はじめに</li>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
+        <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
+        <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li class="active"><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
+        <li class="section-label">使いこなす</li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="cache-cost.html">キャッシュと費用</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
+        <li><a href="changelog.html">変更履歴</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>ベクトルの作成</h1>
+    <p class="lead">ベクトルは、記事の内容を表す数字の並びです。「意味の近さ」で選ぶには、記事ごとに 1 回作っておく必要があります。</p>
+    <div class="page-toc">
+        <div class="page-toc-title">このページの内容</div>
+        <ol>
+            <li><a href="#s1">「記事のベクトル」の見方</a></li>
+            <li><a href="#s2">まとめて作る</a></li>
+            <li><a href="#s3">いつ押すか</a></li>
+            <li><a href="#s4">数がそろわないとき</a></li>
+        </ol>
+    </div>
+
+<h2 id="s1">「記事のベクトル」の見方</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/07-vec-start.png" alt="まだ作っていないとき" class="lightbox-trigger" loading="lazy">
+    <figcaption>まだ作っていないとき</figcaption>
+</figure>
+
+<p>「0 / 27 件 作成済み」は、対象の公開記事 27 件のうち、作り終えたのが 0 件という意味です。APIキーを入れるまで、ボタンは押せません。</p>
+
+<h2 id="s2">まとめて作る</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>「未作成の記事をまとめて作成」を押します。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>進み具合が出ます。終わるまで、この画面を開いたままにします。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p>「完了しました」と出て、左右の数がそろえば終わりです。</p></div>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/07-vec-running.png" alt="作っている途中" class="lightbox-trigger" loading="lazy">
+    <figcaption>作っている途中</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/07-vec-done.png" alt="作り終わったところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>作り終わったところ</figcaption>
+</figure>
+
+<p>途中で画面を閉じても、作り終えた分は残ります。もう一度押すと、続きから作ります。</p>
+
+<h2 id="s3">いつ押すか</h2>
+
+<table class="widefat">
+    <thead><tr><th>場面</th><th>押す必要があるか</th></tr></thead>
+    <tbody>
+        <tr><td>プラグインを入れたとき</td><td>押すと、すぐに全記事の分を作れます</td></tr>
+        <tr><td>Embedding モデルを変えたとき</td><td>押すと、すぐに作り直せます</td></tr>
+        <tr><td>記事を公開・更新したとき</td><td>押さなくても、自動で作ります</td></tr>
+    </tbody>
+</table>
+
+<p>押さなくても裏側で少しずつ作りますが、記事が多いと時間がかかります。</p>
+
+<h2 id="s4">数がそろわないとき</h2>
+
+<ul>
+    <li>本文が空の記事など、数字にできない記事があると、左右の数がそろわないことがあります。まとめて作り終えたときに、残りの件数と理由が出ます。</li>
+    <li>その記事は、タグ・カテゴリ・記事名の一致で関連記事を選びます。</li>
+</ul>
+
+<figure class="screenshot">
+    <img src="images/screenshots/07-vec-tip.png" alt="「?」を開いたところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>「?」を開いたところ</figcaption>
+</figure>
+
+    <nav class="page-nav">
+        <a href="models.html" class="prev">使うモデル</a>
+        <a href="api-test.html" class="next">接続を確認する</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

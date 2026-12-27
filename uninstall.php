@@ -48,6 +48,8 @@ function kashiwazaki_seo_related_posts_uninstall_site() {
     $meta_keys = array(
         '_kashiwazaki_seo_related_posts_cached_results',
         '_kashiwazaki_seo_related_posts_cached_timestamp',
+        '_kashiwazaki_seo_related_posts_cached_signature',
+        '_kashiwazaki_seo_related_posts_cached_variants',
         '_kashiwazaki_seo_related_posts_enabled',
         '_kashiwazaki_seo_related_posts_search_methods',
         '_kashiwazaki_seo_related_posts_max_posts',

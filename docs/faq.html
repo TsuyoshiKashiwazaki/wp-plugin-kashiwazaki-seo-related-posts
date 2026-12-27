@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>よくある質問 - Kashiwazaki SEO Related Posts マニュアル</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <meta name="description" content="設定や費用について、よく聞かれる質問と答えです。">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
@@ -12,28 +13,58 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Related Posts</h2>
-        <span class="version">v1.0.4</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li class="section-label">はじめに</li>
         <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
         <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
         <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
-        <li class="section-label">設定画面</li>
-        <li><a href="api-settings.html">AIのAPI設定</a></li>
-        <li><a href="common-settings.html">共通設定</a></li>
-        <li><a href="post-type-settings.html">投稿タイプ別設定</a></li>
-        <li><a href="post-settings.html">記事ごとの設定</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
         <li class="section-label">使いこなす</li>
-        <li><a href="priority.html">設定の優先順位と反映</a></li>
-        <li><a href="display.html">表示形式とカラーテーマ</a></li>
-        <li><a href="shortcode.html">ショートコード・ウィジェット</a></li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
         <li><a href="cache-cost.html">キャッシュと費用</a></li>
-        <li class="section-label">困ったとき</li>
-        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
         <li class="active"><a href="faq.html">よくある質問</a></li>
-        <li><a href="reference.html">技術仕様・セキュリティ</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
         <li><a href="changelog.html">変更履歴</a></li>
     </ul>
 </nav>
@@ -44,72 +75,89 @@
     <div class="page-toc">
         <div class="page-toc-title">このページの内容</div>
         <ol>
-            <li><a href="#s1">選び方と精度</a></li>
+            <li><a href="#s1">選び方</a></li>
             <li><a href="#s2">表示</a></li>
-            <li><a href="#s3">費用と API</a></li>
-            <li><a href="#s4">アップデート・削除</a></li>
+            <li><a href="#s3">費用</a></li>
+            <li><a href="#s4">安全・データ</a></li>
         </ol>
     </div>
 
+<h2 id="s1">選び方</h2>
 
-<h2 id="s1">選び方と精度</h2>
+<h3>どの選び方がよいですか？</h3>
 
-<h3>どの選び方がいちばんよいですか？</h3>
-<p>多くのサイトでは <strong>「意味の近さで選ぶ（推奨）」</strong> で十分です。記事の本文まで比べるので精度が高く、結果が毎回同じで、費用もほとんどかかりません。GPT に最終判断させたい特別な理由がある場合だけ「意味の近さ＋GPT」を選んでください。</p>
+<p>迷ったら「意味の近さで選ぶ（推奨）」です。記事の本文まで比べ、結果が毎回同じで、費用もほとんどかかりません。</p>
 
-<h3>「意味の近さで選ぶ」のとき、GPT モデルの設定は関係ありますか？</h3>
-<p>関係ありません。GPT モデルは「意味の近さ＋GPT」「従来の方式」のときだけ使います。</p>
+<h3>APIキーが無くても使えますか？</h3>
 
-<h3>Embedding モデルは large にしたほうがいいですか？</h3>
-<p>通常は <code>text-embedding-3-small</code> で十分です。large は料金が高く、ベクトルも大きくなります。変えると全記事のベクトルを作り直します。</p>
+<p>使えます。タグ・カテゴリ・URL の階層・記事名・抜粋の一致で選びます。後からキーを入れると、内容の近さで選べるようになります。</p>
 
 <h3>タグやカテゴリを付けていない記事も選ばれますか？</h3>
-<p>「意味の近さで選ぶ」では本文の内容で比べるので選ばれます。「従来の方式」ではタグ・カテゴリ・文字の一致で候補を集めるため、付けていないと候補になりにくくなります。</p>
+
+<p>「意味の近さ」で選ぶときは、選ばれます。文字の一致で選ぶときは、選ばれにくくなります。</p>
+
+<h3>特定の記事を、関連記事に出したくありません。</h3>
+
+<p><a href="shortcode-options.html">ショートコード</a>では <code>exclude</code> で除けます。自動の表示では、その記事の投稿タイプやカテゴリを<a href="search-range.html">関連記事に選ぶ範囲</a>から外します。</p>
+
+<h3>決まった記事を必ず出せますか？</h3>
+
+<p>記事を 1 つずつ指定して並べる機能はありません。近い記事が自動で選ばれます。</p>
 
 <h2 id="s2">表示</h2>
 
 <h3>新しい記事に関連記事が出ません。</h3>
-<p>新しい記事は「この記事で関連記事を表示する」が OFF で始まります。記事の編集画面でチェックを入れて保存してください。</p>
 
-<h3>カスタム設定を変えたのに一部の記事に効きません。</h3>
-<p>記事に以前の設定値が保存されています。投稿タイプ別設定の赤い「すべて現在の設定値を反映」を押してください（<a href="priority.html">設定の優先順位と反映</a>）。</p>
+<p>初めは OFF で始まります。「<a href="auto-enable.html">新しい記事は最初から ON</a>」にチェックを入れると、これからの記事は ON で始まります。</p>
+
+<h3>公開した記事は、ほかの記事の関連記事にすぐ出ますか？</h3>
+
+<p>ほかの記事のキャッシュの期限が過ぎて、選び直されたときに出ます。すぐ出したいときは、共通設定の「キャッシュを消して選び直す」を押します。</p>
 
 <h3>「すべて有効化」と「すべて現在の設定値を反映」の違いは？</h3>
-<p>「すべて有効化」は全記事の「関連記事を表示する」を ON にするだけです。「すべて現在の設定値を反映」は、全記事に保存された設定（範囲・件数・色など）を消して、今のカスタム設定・共通設定に合わせます。ON/OFF は変えません。</p>
 
-<h3>新しく公開した記事は、ほかの記事の関連記事にすぐ出ますか？</h3>
-<p>新しい記事のベクトルができたあと、ほかの記事のキャッシュが期限切れで選び直されたときに出ます。すぐ出したい場合は、キャッシュをクリアしてください。</p>
+<p>「すべて有効化」は、表示を ON にするだけです。「すべて現在の設定値を反映」は、記事ごとに変えた件数や色などを消して、今の設定にそろえます。ON/OFF は変えません。</p>
 
-<h2 id="s3">費用と API</h2>
+<h3>トップページや記事の一覧にも出せますか？</h3>
+
+<p>自動の表示とウィジェットは、1 つの記事を開いたページにだけ出ます。ショートコードなら、<code>post_id</code> でもとになる記事を決めて、固定ページなどにも置けます。</p>
+
+<h3>画像が出ない記事があります。</h3>
+
+<p>アイキャッチ画像が設定されていない記事です。記事の編集画面で設定すると出ます。</p>
+
+<h2 id="s3">費用</h2>
 
 <h3>どのくらい費用がかかりますか？</h3>
-<p>「意味の近さで選ぶ」なら、記事のベクトルを作るときだけです（text-embedding-3-small で数百記事でも 1 円未満）。関連記事を選ぶたびの費用はかかりません。GPT を使う方式は、キャッシュを作るたびに GPT の料金がかかります（<a href="cache-cost.html">キャッシュと費用</a>）。</p>
 
-<h3>訪問者が増えると費用も増えますか？</h3>
-<p>増えません。訪問者がページを開いたときに OpenAI を呼ぶことはありません。関連記事はキャッシュを使い、GPT の選定もバックグラウンドで記事ごとに行います。</p>
+<p>「意味の近さで選ぶ」なら、記事のベクトルを作るときだけです。数百記事でも 1 円未満が目安です。くわしくは<a href="cache-cost.html">キャッシュと費用</a>。</p>
 
-<h3>APIキーは安全に保存されますか？</h3>
-<p>データベースに暗号化して保存し、設定画面の HTML にも出しません。データベースに置きたくない場合は wp-config.php の定数で設定できます（<a href="reference.html">技術仕様・セキュリティ</a>）。</p>
+<h3>訪問者が増えると、費用も増えますか？</h3>
 
-<h3>OpenRouter のキーは使えますか？</h3>
-<p>v1.0.4 で OpenRouter への対応をやめ、データベースに残っていた OpenRouter のキーも削除しました。OpenAI の APIキーを入れてください。</p>
+<p>増えません。訪問者がページを開いたときに、OpenAI を使うことはありません。</p>
 
-<h2 id="s4">アップデート・削除</h2>
+<h2 id="s4">安全・データ</h2>
 
-<h3>v1.0.3 からアップデートすると設定は引き継がれますか？</h3>
-<p>引き継がれます。OpenAI のキーは自動で暗号化し直し、関連記事の選び方は「意味の近さで選ぶ」になります。アップデート後に「未作成の記事をまとめて作成」でベクトルを作ってください（作り終えるまでは文字の一致の結果を表示します）。</p>
+<h3>記事の内容は、どこかに送られますか？</h3>
 
-<h3>プラグインを削除するとデータはどうなりますか？</h3>
-<p>無効化だけなら設定は残ります。管理画面から削除（アンインストール）すると、設定・記事ごとの設定・キャッシュ・ベクトル・API の記録をすべて削除します。</p>
+<p>APIキーを入れて AI で選ぶときだけ、記事名・カテゴリやタグの名前・抜粋・本文の初めの部分を OpenAI に送ります。パスワード付きの記事と下書きは送りません。</p>
+
+<h3>APIキーは安全ですか？</h3>
+
+<p>暗号化して保存し、画面にも出しません。くわしくは <a href="api-key.html">OpenAI の APIキー</a>。</p>
+
+<h3>プラグインを消すと、設定も消えますか？</h3>
+
+<p>「無効化」では残ります。「削除」では、設定・APIキー・記事ごとの設定・ベクトルがすべて消えます（<a href="update-remove.html">更新・無効化・削除</a>）。</p>
 
     <nav class="page-nav">
-        <a href="troubleshooting.html" class="prev">&laquo; トラブルシューティング</a>
-        <a href="reference.html" class="next">技術仕様・セキュリティ &raquo;</a>
+        <a href="messages.html" class="prev">画面に出るメッセージ一覧</a>
+        <a href="glossary.html" class="next">用語集</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.4</p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
     </footer>
 </main>
 

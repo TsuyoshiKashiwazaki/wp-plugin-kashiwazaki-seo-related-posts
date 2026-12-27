@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記事ごとの詳細設定 - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="1 つの記事だけ、件数・色・見出しなどを変えられます。">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Related Posts</h2>
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li class="section-label">はじめに</li>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
+        <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
+        <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li class="active"><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
+        <li class="section-label">使いこなす</li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="cache-cost.html">キャッシュと費用</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
+        <li><a href="changelog.html">変更履歴</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>記事ごとの詳細設定</h1>
+    <p class="lead">1 つの記事だけ、件数・色・見出しなどを変えられます。変えていない項目は、設定画面の値にいつも合わせます。</p>
+    <div class="page-toc">
+        <div class="page-toc-title">このページの内容</div>
+        <ol>
+            <li><a href="#s1">開き方</a></li>
+            <li><a href="#s2">決められる項目</a></li>
+            <li><a href="#s3">変えてみる</a></li>
+            <li><a href="#s4">元に戻す</a></li>
+        </ol>
+    </div>
+
+<figure class="infographic">
+    <img src="images/infographics/ig-04-apply-settings.png" alt="変えた項目だけが、その記事に残ります" class="lightbox-trigger">
+    <figcaption>変えた項目だけが、その記事に残ります</figcaption>
+</figure>
+
+<h2 id="s1">開き方</h2>
+
+<p>設定欄の「詳細設定を開く」を押します。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/15-box-detail.png" alt="詳細設定を開いたところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>詳細設定を開いたところ</figcaption>
+</figure>
+
+<h2 id="s2">決められる項目</h2>
+
+<p>それぞれの下に、今の「設定画面の値」が出ます。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-max.png" alt="表示する数。1〜20 件" class="lightbox-trigger" loading="lazy">
+    <figcaption>表示する数。1〜20 件</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-disp.png" alt="表示形式。リスト・グリッド・スライダー" class="lightbox-trigger" loading="lazy">
+    <figcaption>表示形式。リスト・グリッド・スライダー</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-ins.png" alt="出す場所。記事の後・記事の前・最初の段落の後" class="lightbox-trigger" loading="lazy">
+    <figcaption>出す場所。記事の後・記事の前・最初の段落の後</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-types.png" alt="選ぶ投稿タイプ。関連記事に選ぶ記事の種類" class="lightbox-trigger" loading="lazy">
+    <figcaption>選ぶ投稿タイプ。関連記事に選ぶ記事の種類</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-cats.png" alt="選ぶカテゴリ。チェックなしなら、すべてのカテゴリが対象" class="lightbox-trigger" loading="lazy">
+    <figcaption>選ぶカテゴリ。チェックなしなら、すべてのカテゴリが対象</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-theme.png" alt="色。6 つの色" class="lightbox-trigger" loading="lazy">
+    <figcaption>色。6 つの色</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-head.png" alt="見出し。空欄なら、設定画面の値を使います" class="lightbox-trigger" loading="lazy">
+    <figcaption>見出し。空欄なら、設定画面の値を使います</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-htag.png" alt="見出しタグ" class="lightbox-trigger" loading="lazy">
+    <figcaption>見出しタグ</figcaption>
+</figure>
+
+<p>項目の意味は、<a href="common-settings.html">共通設定</a>の各ページと同じです。</p>
+
+<h2 id="s3">変えてみる</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>変えたい項目を変えます。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>「この記事だけの値」の印が付いたことを確かめます。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p>記事を保存します。</p></div>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/16-max-changed.png" alt="件数を 3 に変えたところ。印が付きます" class="lightbox-trigger" loading="lazy">
+    <figcaption>件数を 3 に変えたところ。印が付きます</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/15-box-saved.png" alt="保存した後。変えた項目だけに印が付いています" class="lightbox-trigger" loading="lazy">
+    <figcaption>保存した後。変えた項目だけに印が付いています</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/18-front-custom.png" alt="記事の下の表示。この記事だけ、3 件・オレンジ・「夏野菜の記事」になりました" class="lightbox-trigger" loading="lazy">
+    <figcaption>記事の下の表示。この記事だけ、3 件・オレンジ・「夏野菜の記事」になりました</figcaption>
+</figure>
+
+<h2 id="s4">元に戻す</h2>
+
+<table class="widefat">
+    <thead><tr><th>ボタン</th><th>働き</th></tr></thead>
+    <tbody>
+        <tr><td>この記事を設定画面の値に戻す</td><td>下の項目を、設定画面と同じ値に戻します。記事を保存すると決まります</td></tr>
+        <tr><td>「投稿」の全記事を設定画面の値に戻す（赤）</td><td>その投稿タイプの全記事で、記事ごとの設定を消します。すぐに実行され、元に戻せません。管理者だけに出ます</td></tr>
+    </tbody>
+</table>
+
+<p>赤いボタンは、投稿タイプ別設定の「<a href="bulk-actions.html">すべて現在の設定値を反映</a>」と同じ働きです。</p>
+
+<div class="callout callout-tip">
+    <div class="callout-title">印が付いていない項目は、あとから自動で変わります</div>
+    <p>たとえば、件数だけを変えた記事では、あとで共通設定の色を変えると、その記事の色も一緒に変わります。</p>
+</div>
+
+    <nav class="page-nav">
+        <a href="post-settings.html" class="prev">記事ごとの表示 ON/OFF</a>
+        <a href="post-fetch.html" class="next">選ばれる関連記事を確かめる</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

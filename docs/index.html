@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>概要 - Kashiwazaki SEO Related Posts マニュアル</title>
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <meta name="description" content="Kashiwazaki SEO Related Posts は、記事の下などに「内容の近い記事」を自動で並べる WordPress プラグインです。">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
@@ -12,147 +13,179 @@
 <nav class="sidebar">
     <div class="sidebar-header">
         <h2 style="color:#fff;">Related Posts</h2>
-        <span class="version">v1.0.4</span>
-        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
     </div>
     <ul>
         <li class="section-label">はじめに</li>
         <li class="active"><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
         <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
         <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
-        <li class="section-label">設定画面</li>
-        <li><a href="api-settings.html">AIのAPI設定</a></li>
-        <li><a href="common-settings.html">共通設定</a></li>
-        <li><a href="post-type-settings.html">投稿タイプ別設定</a></li>
-        <li><a href="post-settings.html">記事ごとの設定</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
         <li class="section-label">使いこなす</li>
-        <li><a href="priority.html">設定の優先順位と反映</a></li>
-        <li><a href="display.html">表示形式とカラーテーマ</a></li>
-        <li><a href="shortcode.html">ショートコード・ウィジェット</a></li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
         <li><a href="cache-cost.html">キャッシュと費用</a></li>
-        <li class="section-label">困ったとき</li>
-        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
         <li><a href="faq.html">よくある質問</a></li>
-        <li><a href="reference.html">技術仕様・セキュリティ</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
         <li><a href="changelog.html">変更履歴</a></li>
     </ul>
 </nav>
 
 <main class="content">
     <h1>Kashiwazaki SEO Related Posts マニュアル</h1>
-    <p class="lead">Kashiwazaki SEO Related Posts は、記事の本文まで読んで「内容が近い記事」を関連記事として自動で表示する WordPress プラグインです。OpenAI の Embeddings で記事を数値（ベクトル）に変えて比べるので、同じ言葉を使っていない記事でも、話題が近ければ関連記事に選びます。</p>
+    <p class="lead">Kashiwazaki SEO Related Posts は、記事の下などに「内容の近い記事」を自動で並べる WordPress プラグインです。記事の本文まで見て選ぶので、同じ言葉を使っていない記事でも、話題が近ければ関連記事に選べます。</p>
     <div class="page-toc">
         <div class="page-toc-title">このページの内容</div>
         <ol>
-            <li><a href="#s1">できること</a></li>
-            <li><a href="#s2">設定画面の場所</a></li>
-            <li><a href="#s3">はじめて使うとき</a></li>
-            <li><a href="#s4">SEO・GEO（生成AI最適化）への効果</a></li>
-            <li><a href="#s5">動作要件</a></li>
+            <li><a href="#s1">このプラグインでできること</a></li>
+            <li><a href="#s2">出し方は 3 つ</a></li>
+            <li><a href="#s3">まず読むページ</a></li>
+            <li><a href="#s4">目的からページを探す</a></li>
+            <li><a href="#s5">サイトにとってのよいところ</a></li>
+            <li><a href="#s6">使うために必要なもの</a></li>
         </ol>
     </div>
 
+<img src="images/main-visual.png" alt="Kashiwazaki SEO Related Posts メインビジュアル" style="width:100%;margin:8px 0 16px;">
 
-<img src="images/main-visual.png" alt="Kashiwazaki SEO Related Posts メインビジュアル" style="width:100%;border-radius:6px;margin:8px 0 16px;">
+<h2 id="s1">このプラグインでできること</h2>
 
-<h2 id="s1">できること</h2>
-
-<div class="feature-cards">
-    <div class="feature-card">
-        <span class="icon">&#129504;</span>
-        <h4>意味の近さで選ぶ</h4>
-        <p>記事の内容を数値にして比べ、内容の近い記事を選びます。費用はほとんどかかりません。</p>
-    </div>
-    <div class="feature-card">
-        <span class="icon">&#128444;</span>
-        <h4>3 つの表示形式</h4>
-        <p>リスト・グリッド・スライダーと、6 色のカラーテーマから選べます。</p>
-    </div>
-    <div class="feature-card">
-        <span class="icon">&#9881;</span>
-        <h4>3 段階の設定</h4>
-        <p>共通設定・投稿タイプ別・記事ごとに、表示件数や見た目を変えられます。</p>
-    </div>
-</div>
-
-<ul>
-    <li>関連記事の選び方を 3 つから選べます（意味の近さで選ぶ / 意味の近さ＋GPT / 従来の方式）。</li>
-    <li>使える embedding モデル・GPT モデルは OpenAI から自動で取得します。新しいモデルが出ると設定画面に表示されます。</li>
-    <li>選んだ関連記事は記事ごとに保存（キャッシュ）し、ページ表示を遅くしません。訪問者がページを開いたときに OpenAI を呼ぶことはありません。</li>
-    <li>本文の前・後・最初の段落の後に自動で入れるほか、ショートコードやウィジェットでも表示できます。</li>
-    <li>OpenAI の APIキーは暗号化して保存し、API の呼び出し回数を GPT と Embedding に分けて確認できます。</li>
-    <li>設定画面の各項目には「?」のツールチップがあり、マウスを乗せると説明が出ます。</li>
-</ul>
-
-<figure class="infographic">
-    <img src="images/infographics/ig-01-how-it-works.png" alt="関連記事が選ばれるまでの流れ" class="lightbox-trigger">
-    <figcaption>関連記事が選ばれるまで（詳しくは「<a href="how-it-works.html">関連記事が選ばれる仕組み</a>」）</figcaption>
-</figure>
-
-<h2 id="s2">設定画面の場所</h2>
-
-<p>有効化すると、管理画面の左メニューに「Kashiwazaki SEO Related Posts」が追加されます。設定画面には 4 つのタブがあります。</p>
+<p>記事を読み終えた人に、次に読む記事を案内できます。記事を 1 つずつ選んでリンクを張る必要はありません。</p>
 
 <figure class="screenshot">
-    <img src="images/screenshots/00-menu-location.png" alt="管理画面メニューの位置" class="lightbox-trigger">
-    <figcaption>管理画面の左メニュー</figcaption>
+    <img src="images/screenshots/20-page-pc.png" alt="記事の下に、関連記事が画像つきで並びます（右の列はウィジェットで出した関連記事）" class="lightbox-trigger" loading="lazy">
+    <figcaption>記事の下に、関連記事が画像つきで並びます（右の列はウィジェットで出した関連記事）</figcaption>
 </figure>
 
-<table>
-    <thead><tr><th style="width:30%;">タブ・画面</th><th>何を設定するか</th><th style="width:22%;">説明ページ</th></tr></thead>
+<table class="widefat">
+    <thead><tr><th>できること</th><th>内容</th><th>説明しているページ</th></tr></thead>
     <tbody>
-        <tr><td>🤖 AIのAPI設定</td><td>OpenAI の APIキー、関連記事の選び方、モデル、ベクトルの作成、API の呼び出し統計</td><td><a href="api-settings.html">AIのAPI設定</a></td></tr>
-        <tr><td>🌐 共通設定</td><td>サイト全体の初期値（関連記事に選ぶ範囲、表示件数、表示形式、色、見出し、挿入位置、キャッシュ期限）</td><td><a href="common-settings.html">共通設定</a></td></tr>
-        <tr><td>📋 投稿タイプ別設定</td><td>投稿タイプごとの初期値（カスタム設定）、まとめて有効化、記事ごとの設定の一括反映</td><td><a href="post-type-settings.html">投稿タイプ別設定</a></td></tr>
-        <tr><td>📚 使い方</td><td>セットアップの手順、ショートコードの書き方、全設定のリセット</td><td><a href="shortcode.html">ショートコード</a></td></tr>
-        <tr><td>記事の編集画面</td><td>その記事で関連記事を出すか、記事ごとの表示件数・見た目、関連記事の確認</td><td><a href="post-settings.html">記事ごとの設定</a></td></tr>
+        <tr><td>内容の近い記事を選ぶ</td><td>記事の内容を数値にして比べ、近いものから並べます。AI を使わない選び方もできます</td><td><a href="how-it-works.html">関連記事が選ばれる仕組み</a></td></tr>
+        <tr><td>見た目を選ぶ</td><td>リスト・グリッド・スライダーの 3 つの形と、6 つの色から選べます</td><td><a href="display.html">表示形式</a>・<a href="color-theme.html">色</a></td></tr>
+        <tr><td>まとめて表示する</td><td>何百記事あっても、投稿タイプごとにボタン 1 つで表示を始められます</td><td><a href="bulk-actions.html">まとめて操作する</a></td></tr>
+        <tr><td>記事ごとに変える</td><td>特定の記事だけ、件数・色・見出しなどを変えられます</td><td><a href="post-settings.html">記事ごとの設定</a></td></tr>
+        <tr><td>好きな場所に出す</td><td>本文の途中やサイドバーにも出せます</td><td><a href="shortcode.html">ショートコード</a>・<a href="widget.html">ウィジェット</a></td></tr>
     </tbody>
 </table>
 
-<h2 id="s3">はじめて使うとき</h2>
-
-<p>インストールから関連記事が表示されるまでは 4 ステップです。手順は「<a href="quickstart.html">はじめての設定</a>」にまとめています。</p>
+<h2 id="s2">出し方は 3 つ</h2>
 
 <figure class="infographic">
-    <img src="images/infographics/ig-05-quickstart.png" alt="はじめての設定 4 ステップ" class="lightbox-trigger">
+    <img src="images/infographics/ig-14-three-ways.png" alt="自動で入れる・ショートコード・ウィジェットの 3 つの出し方" class="lightbox-trigger">
+    <figcaption>自動で入れる・ショートコード・ウィジェットの 3 つの出し方</figcaption>
 </figure>
 
-<div class="callout callout-warning">
-    <div class="callout-title">新しい記事は「表示しない」で始まります</div>
-    <p>関連記事は、記事ごとの「この記事で関連記事を表示する」が ON の記事にだけ表示されます。新しく作った記事は OFF で始まるので、記事の編集画面で ON にするか、投稿タイプ別設定の「すべて有効化」でまとめて ON にしてください。</p>
+<p>ふつうは「自動で入れる」だけで十分です。ショートコードとウィジェットは、場所を自分で決めたいときに使います。</p>
+
+<h2 id="s3">まず読むページ</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p><a href="install.html">インストールと有効化</a> … プラグインを入れて、設定画面を開くまで</p></div>
 </div>
 
-<h2 id="s4">SEO・GEO（生成AI最適化）への効果</h2>
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p><a href="quickstart.html">はじめての設定</a> … 5 つの手順で、記事の下に関連記事を出すまで</p></div>
+</div>
 
-<h3>内部リンクの質が上がる</h3>
-<p>タグやカテゴリが同じというだけでなく、内容が近い記事どうしをリンクでつなぐので、読者にも検索エンジンにも意味のある内部リンクになります。</p>
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p><a href="check.html">設定したら確認すること</a> … 正しく出ているかの見方</p></div>
+</div>
 
-<h3>回遊が増え、直帰が減る</h3>
-<p>読んでいる記事に近い話題の記事を本文の後に見せることで、次の記事を読んでもらいやすくなります。</p>
+<div class="callout callout-tip">
+    <div class="callout-title">急いでいるときは</div>
+    <p><a href="quickstart.html">はじめての設定</a>だけ読めば使い始められます。ほかのページは、変えたい項目が出てきたときに開いてください。</p>
+</div>
 
-<h3>トピックのまとまりが伝わる</h3>
-<p>近い記事どうしがリンクでつながると、検索エンジンや生成AIが「このサイトはこの話題をまとめて扱っている」と理解しやすくなります（トピッククラスター）。</p>
+<h2 id="s4">目的からページを探す</h2>
 
-<h2 id="s5">動作要件</h2>
+<table class="widefat">
+    <thead><tr><th>したいこと</th><th>開くページ</th></tr></thead>
+    <tbody>
+        <tr><td>今どこまで設定が終わっているか知りたい</td><td><a href="screens.html">画面の地図</a></td></tr>
+        <tr><td>関連記事が出ない・設定が効かない</td><td><a href="troubleshooting.html">困ったとき</a></td></tr>
+        <tr><td>表示する数を変えたい</td><td><a href="max-posts.html">表示する数と候補の数</a></td></tr>
+        <tr><td>関係のない記事が出るのを直したい</td><td><a href="search-range.html">関連記事に選ぶ範囲</a></td></tr>
+        <tr><td>色や形を変えたい</td><td><a href="display.html">表示形式</a>・<a href="color-theme.html">色</a></td></tr>
+        <tr><td>投稿とお知らせで、別々の見た目にしたい</td><td><a href="custom-settings.html">カスタム設定</a></td></tr>
+        <tr><td>これから書く記事にも自動で出したい</td><td><a href="auto-enable.html">新しい記事を最初から ON にする</a></td></tr>
+        <tr><td>費用がどこでかかるか知りたい</td><td><a href="cache-cost.html">キャッシュと費用</a></td></tr>
+        <tr><td>サイトに合う設定の例を見たい</td><td><a href="recipes.html">目的別の設定例</a></td></tr>
+    </tbody>
+</table>
 
-<table>
-    <thead><tr><th style="width:35%;">項目</th><th>要件</th></tr></thead>
+<h2 id="s5">サイトにとってのよいところ</h2>
+
+<ul>
+    <li>記事どうしのリンクが自動で増え、読む人が次の記事を見つけやすくなります。</li>
+    <li>内容の近い記事がつながるので、サイトの中の話題のまとまりが、読む人にも検索エンジンや生成 AI にも伝わりやすくなります。</li>
+    <li>記事が増えても、古い記事の関連記事まで自動で入れ替わります。</li>
+</ul>
+
+<div class="callout callout-note">
+    <div class="callout-title">効果について</div>
+    <p>検索順位や閲覧数が上がることを約束するものではありません。関連記事は、読む人が次の記事へ進みやすくするための仕組みです。</p>
+</div>
+
+<h2 id="s6">使うために必要なもの</h2>
+
+<table class="widefat">
+    <thead><tr><th>項目</th><th>必要なもの</th></tr></thead>
     <tbody>
         <tr><td>WordPress</td><td>5.0 以上</td></tr>
-        <tr><td>PHP</td><td>7.4 以上（APIキーの暗号化に libsodium を使います。PHP 7.2 以降は標準で入っています）</td></tr>
-        <tr><td>OpenAI APIキー</td><td>意味の近さ・GPT で選ぶ場合に必要。キーがなければタグ・カテゴリ・文字の一致で選びます</td></tr>
-        <tr><td>WP-Cron</td><td>記事のベクトルをバックグラウンドで作るのに使います（止めている場合は手動でも作れます）</td></tr>
+        <tr><td>PHP</td><td>7.4 以上</td></tr>
+        <tr><td>OpenAI の APIキー</td><td>内容の近さで選ぶときに必要です。無くても、タグ・カテゴリ・記事名の一致で選べます</td></tr>
     </tbody>
 </table>
 
     <nav class="page-nav">
         <span></span>
-        <a href="quickstart.html" class="next">はじめての設定 &raquo;</a>
+        <a href="screens.html" class="next">画面の地図</a>
     </nav>
 
     <footer class="manual-footer">
         <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
-        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.4</p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
     </footer>
 </main>
 

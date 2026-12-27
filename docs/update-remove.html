@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更新・無効化・削除 - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="新しいものに入れ替えるとき、一時的に止めるとき、消すときの手順です。">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Related Posts</h2>
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li class="section-label">はじめに</li>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
+        <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
+        <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
+        <li class="section-label">使いこなす</li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="cache-cost.html">キャッシュと費用</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li class="active"><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
+        <li><a href="changelog.html">変更履歴</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>更新・無効化・削除</h1>
+    <p class="lead">新しいものに入れ替えるとき、一時的に止めるとき、消すときの手順です。</p>
+    <div class="page-toc">
+        <div class="page-toc-title">このページの内容</div>
+        <ol>
+            <li><a href="#s1">更新する</a></li>
+            <li><a href="#s2">無効化する（一時的に止める）</a></li>
+            <li><a href="#s3">削除する</a></li>
+            <li><a href="#s4">設定だけを初めの状態に戻す</a></li>
+        </ol>
+    </div>
+
+<figure class="infographic">
+    <img src="images/infographics/ig-17-remove.png" alt="3 つの違い" class="lightbox-trigger">
+    <figcaption>3 つの違い</figcaption>
+</figure>
+
+<h2 id="s1">更新する</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>念のため、サイトのバックアップを取ります。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p><a href="https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-seo-related-posts/releases" target="_blank" rel="noopener">GitHub の公開ページ</a>から、新しい zip ファイルをダウンロードします。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p>「プラグイン」→「プラグインを追加」→「プラグインのアップロード」で zip ファイルを選び、「今すぐインストール」を押します。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">4</span>
+    <div class="step-body"><p>「アップロードしたもので現在のものを置き換える」を押します。</p></div>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/01-upload-screen.png" alt="新しい zip ファイルを選ぶ画面" class="lightbox-trigger" loading="lazy">
+    <figcaption>新しい zip ファイルを選ぶ画面</figcaption>
+</figure>
+
+<p>設定・APIキー・ベクトルは、そのまま残ります。先に「削除」はしないでください。設定が消えます。</p>
+
+<h3>更新した後に確かめること</h3>
+
+<ul>
+    <li>記事を 1 つ開き、関連記事が出ているか見ます。</li>
+    <li>ページキャッシュのプラグインを使っているときは、キャッシュを消します。</li>
+    <li><a href="changelog.html">変更履歴</a>で、変わったところを見ます。</li>
+</ul>
+
+<h2 id="s2">無効化する（一時的に止める）</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/01-plugin-active.png" alt="「無効化」を押します" class="lightbox-trigger" loading="lazy">
+    <figcaption>「無効化」を押します</figcaption>
+</figure>
+
+<p>関連記事は出なくなります。設定は残るので、もう一度「有効化」すると元の状態で出ます。</p>
+
+<p>本文にショートコードを書いていた記事では、無効化している間、書いた文字がそのまま見えます。</p>
+
+<h2 id="s3">削除する</h2>
+
+<figure class="screenshot">
+    <img src="images/screenshots/41-plugin-delete.png" alt="無効化してから「削除」を押します" class="lightbox-trigger" loading="lazy">
+    <figcaption>無効化してから「削除」を押します</figcaption>
+</figure>
+
+<div class="callout callout-warning">
+    <div class="callout-title">削除すると、元に戻せません</div>
+    <p>設定・APIキー・記事ごとの ON/OFF と設定・作成したベクトル・使った回数の記録が、すべて消えます。記事そのものは消えません。</p>
+</div>
+
+<p>本文に書いたショートコードは、記事に文字として残ります。必要なら、記事から消してください。</p>
+
+<h2 id="s4">設定だけを初めの状態に戻す</h2>
+
+<p>プラグインは残したまま、設定だけを消すには、「使い方」タブの「全設定をリセット」を使います。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/02-guide-reset.png" alt="「全設定をリセット」のボタン" class="lightbox-trigger" loading="lazy">
+    <figcaption>「全設定をリセット」のボタン</figcaption>
+</figure>
+
+    <nav class="page-nav">
+        <a href="glossary.html" class="prev">用語集</a>
+        <a href="reference.html" class="next">動作に必要なものとデータの扱い</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

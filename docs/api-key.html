@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI の APIキー - Kashiwazaki SEO Related Posts マニュアル</title>
+    <meta name="description" content="内容の近さで関連記事を選ぶために使う、OpenAI の利用キーです。">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">Related Posts</h2>
+        <span class="version">v1.0.5</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+    </div>
+    <ul>
+        <li class="section-label">はじめに</li>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="screens.html">画面の地図</a></li>
+        <li><a href="install.html">インストールと有効化</a></li>
+        <li><a href="quickstart.html">はじめての設定</a></li>
+        <li><a href="check.html">設定したら確認すること</a></li>
+        <li><a href="how-it-works.html">関連記事が選ばれる仕組み</a></li>
+        <li class="section-label">AIの設定</li>
+        <li><a href="api-settings.html">AIのAPI設定（画面の全体）</a></li>
+        <li class="active"><a href="api-key.html">OpenAI の APIキー</a></li>
+        <li><a href="selection-mode.html">関連記事の選び方</a></li>
+        <li><a href="models.html">使うモデル</a></li>
+        <li><a href="vectors.html">ベクトルの作成</a></li>
+        <li><a href="api-test.html">接続を確認する</a></li>
+        <li><a href="api-stats.html">OpenAI の呼び出し回数</a></li>
+        <li class="section-label">共通設定</li>
+        <li><a href="common-settings.html">共通設定（画面の全体）</a></li>
+        <li><a href="search-range.html">関連記事に選ぶ範囲</a></li>
+        <li><a href="max-posts.html">表示する数と候補の数</a></li>
+        <li><a href="cache-lifetime.html">キャッシュ有効期限</a></li>
+        <li><a href="display.html">表示形式</a></li>
+        <li><a href="color-theme.html">色</a></li>
+        <li><a href="heading.html">見出し</a></li>
+        <li><a href="insert-position.html">出す場所</a></li>
+        <li><a href="slider.html">スライダーの枚数</a></li>
+        <li class="section-label">投稿タイプごとの設定</li>
+        <li><a href="post-type-settings.html">投稿タイプ別設定（画面の全体）</a></li>
+        <li><a href="bulk-actions.html">まとめて操作する</a></li>
+        <li><a href="auto-enable.html">新しい記事を最初から ON にする</a></li>
+        <li><a href="custom-settings.html">投稿タイプごとのカスタム設定</a></li>
+        <li class="section-label">記事ごとの設定</li>
+        <li><a href="post-settings.html">記事ごとの表示 ON/OFF</a></li>
+        <li><a href="post-detail.html">記事ごとの詳細設定</a></li>
+        <li><a href="post-fetch.html">選ばれる関連記事を確かめる</a></li>
+        <li class="section-label">使いこなす</li>
+        <li><a href="priority.html">設定の優先順位</a></li>
+        <li><a href="shortcode.html">ショートコード</a></li>
+        <li><a href="shortcode-options.html">ショートコードの項目一覧</a></li>
+        <li><a href="widget.html">ウィジェット</a></li>
+        <li><a href="recipes.html">目的別の設定例</a></li>
+        <li><a href="cache-cost.html">キャッシュと費用</a></li>
+        <li class="section-label">困ったとき・そのほか</li>
+        <li><a href="troubleshooting.html">困ったとき</a></li>
+        <li><a href="messages.html">画面に出るメッセージ一覧</a></li>
+        <li><a href="faq.html">よくある質問</a></li>
+        <li><a href="glossary.html">用語集</a></li>
+        <li><a href="update-remove.html">更新・無効化・削除</a></li>
+        <li><a href="reference.html">動作に必要なものとデータの扱い</a></li>
+        <li><a href="changelog.html">変更履歴</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>OpenAI の APIキー</h1>
+    <p class="lead">内容の近さで関連記事を選ぶために使う、OpenAI の利用キーです。</p>
+    <div class="page-toc">
+        <div class="page-toc-title">このページの内容</div>
+        <ol>
+            <li><a href="#s1">キーを用意する</a></li>
+            <li><a href="#s2">キーを入れる</a></li>
+            <li><a href="#s3">キーを変える・消す</a></li>
+            <li><a href="#s4">キーはどう守られるか</a></li>
+        </ol>
+    </div>
+
+<h2 id="s1">キーを用意する</h2>
+
+<figure class="infographic">
+    <img src="images/infographics/ig-20-api-key.png" alt="APIキーを用意するまでの流れ" class="lightbox-trigger">
+    <figcaption>APIキーを用意するまでの流れ</figcaption>
+</figure>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p><a href="https://platform.openai.com/" target="_blank" rel="noopener">OpenAI の API の画面</a>を開き、登録またはログインします。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>「Billing」（お支払い）で、支払い方法を登録します。残高が無いと、キーがあっても使えません。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">3</span>
+    <div class="step-body"><p><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">API keys の画面</a>で新しいキーを作り、<code>sk-</code> で始まる文字列をコピーします。キーは作った直後の 1 回しか表示されません。</p></div>
+</div>
+
+<div class="callout callout-note">
+    <div class="callout-title">ChatGPT の有料プランとは別です</div>
+    <p>ChatGPT の月額プランに入っていても、API の利用料は別に必要です。</p>
+</div>
+
+<h2 id="s2">キーを入れる</h2>
+
+<div class="step">
+    <span class="step-number">1</span>
+    <div class="step-body"><p>「AIのAPI設定」タブの「APIキー」に貼り付けます。</p></div>
+</div>
+
+<div class="step">
+    <span class="step-number">2</span>
+    <div class="step-body"><p>「API設定を保存」を押します。</p></div>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/04-key-empty.png" alt="まだ入れていないとき" class="lightbox-trigger" loading="lazy">
+    <figcaption>まだ入れていないとき</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/04-key-filled.png" alt="貼り付けたところ。文字は伏せて出ます" class="lightbox-trigger" loading="lazy">
+    <figcaption>貼り付けたところ。文字は伏せて出ます</figcaption>
+</figure>
+
+<p>右の目の印を押すと、入れた文字を確かめられます。</p>
+
+<figure class="screenshot">
+    <img src="images/screenshots/04-key-shown.png" alt="目の印を押すと、保存する前の文字が見えます" class="lightbox-trigger" loading="lazy">
+    <figcaption>目の印を押すと、保存する前の文字が見えます</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/04-key-saved.png" alt="保存した後。「設定済み」と出て、キーは先頭と末尾だけが見えます" class="lightbox-trigger" loading="lazy">
+    <figcaption>保存した後。「設定済み」と出て、キーは先頭と末尾だけが見えます</figcaption>
+</figure>
+
+<p>保存したキーが使えるかは、右の「<a href="api-test.html">接続を確認</a>」で確かめられます。</p>
+
+<h2 id="s3">キーを変える・消す</h2>
+
+<table class="widefat">
+    <thead><tr><th>したいこと</th><th>方法</th></tr></thead>
+    <tbody>
+        <tr><td>別のキーに変える</td><td>「キーを変更」を押し、出てきた欄に新しいキーを入れて「API設定を保存」を押します</td></tr>
+        <tr><td>変えるのをやめる</td><td>「変更をやめる」を押します。今のキーはそのままです</td></tr>
+        <tr><td>キーを消す</td><td>「保存済みのキーを削除」を押し、確認の窓で「OK」を押します</td></tr>
+    </tbody>
+</table>
+
+<figure class="screenshot">
+    <img src="images/screenshots/04-key-change.png" alt="「キーを変更」を押すと、入力欄が出ます" class="lightbox-trigger" loading="lazy">
+    <figcaption>「キーを変更」を押すと、入力欄が出ます</figcaption>
+</figure>
+
+<figure class="screenshot">
+    <img src="images/screenshots/04-key-delete.png" alt="「保存済みのキーを削除」の場所（赤い枠の中）" class="lightbox-trigger" loading="lazy">
+    <figcaption>「保存済みのキーを削除」の場所（赤い枠の中）</figcaption>
+</figure>
+
+<p>キーを消すと、AI を使わない選び方（タグ・カテゴリ・記事名の一致）に変わります。</p>
+
+<h2 id="s4">キーはどう守られるか</h2>
+
+<ul>
+    <li>暗号化して保存します。保存した後は、画面にも先頭と末尾の数文字しか出ません。</li>
+    <li>キーを変えるとき以外、入れ直す必要はありません。</li>
+</ul>
+
+<div class="callout callout-tip">
+    <div class="callout-title">データベースにキーを置きたくないとき</div>
+    <p>「データベースに保存せずに使う」を押すと、1 行の文が出ます。それをサイトの設定ファイル（wp-config.php）に書くと、データベースに保存せずに使えます。その場合、この画面からは変更・削除できません。ファイルを触るのに慣れていないときは、画面から入れてください。</p>
+</div>
+
+<div class="callout callout-warning">
+    <div class="callout-title">「保存済みのキーを復号できません」と出たら</div>
+    <p>サイトの引っ越しなどで、wp-config.php の認証用キー（ソルト）が変わると、保存したキーを読めなくなります。キーを入れ直して保存してください。</p>
+</div>
+
+<figure class="screenshot">
+    <img src="images/screenshots/04-key-tip.png" alt="「?」を開いたところ" class="lightbox-trigger" loading="lazy">
+    <figcaption>「?」を開いたところ</figcaption>
+</figure>
+
+    <nav class="page-nav">
+        <a href="api-settings.html" class="prev">AIのAPI設定（画面の全体）</a>
+        <a href="selection-mode.html" class="next">関連記事の選び方</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Related Posts v1.0.5</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

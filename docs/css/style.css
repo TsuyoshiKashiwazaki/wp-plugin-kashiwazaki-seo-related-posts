@@ -772,3 +772,74 @@ table td code {
         white-space: normal;
     }
 }
+
+/* ========================================
+   四角の見た目（枠・画像・注意書き）
+   ======================================== */
+
+.sidebar-header .version,
+.callout,
+.screenshot img,
+.infographic img,
+.feature-card,
+table.widefat,
+.page-toc,
+.lightbox img,
+.content img,
+pre,
+code {
+    border-radius: 0;
+}
+
+.callout {
+    border: 1px solid #dcdcde;
+}
+
+.callout-tip {
+    border-color: #a5cfa8;
+}
+
+.callout-warning {
+    border-color: #e0c36a;
+}
+
+.callout-note {
+    border-color: #a9c6dc;
+}
+
+.content .screenshot {
+    margin: 16px 0 24px;
+}
+
+.content .screenshot img {
+    max-height: 760px;
+    width: auto;
+}
+
+.content table.widefat td:first-child {
+    min-width: 9em;
+}
+
+@media (min-width: 1200px) {
+    .content {
+        max-width: 980px;
+    }
+}
+
+/* スマートフォンの表は、横に動かして読む */
+@media (max-width: 768px) {
+    .content table.widefat {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .content table.widefat th,
+    .content table.widefat td {
+        min-width: 8em;
+    }
+
+    .content table.widefat code {
+        white-space: nowrap;
+        word-break: normal;
+    }
+}
